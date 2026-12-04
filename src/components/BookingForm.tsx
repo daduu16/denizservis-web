@@ -35,12 +35,15 @@ export function BookingForm({ compact = false }: { compact?: boolean; hideNote?:
 
   const onSubmit = async (values: BookingInput) => {
     setSubmitState({ type: "idle" });
+    trackAnalyticsEvent("service_form_submit");
     try {
       const message = await submitBooking(values);
       setSubmitState({ type: "success", message });
       trackAnalyticsEvent("contact_form_submit");
+      trackAnalyticsEvent("service_form_success");
       reset();
     } catch (error) {
+      trackAnalyticsEvent("service_form_error");
       setSubmitState({
         type: "error",
         message: error instanceof Error ? error.message : "Gözlənilməz xəta baş verdi.",

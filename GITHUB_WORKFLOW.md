@@ -32,9 +32,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run build:server
-npm run build
-npm run check:static
-npm run check:seo
+npm run seo:audit
 git commit -m "Describe the change"
 git push origin dev
 ```
@@ -46,7 +44,7 @@ git push origin dev
 5. **Create a merge commit** ilə merge edin. `dev` branch-ini silməyin; squash/rebase əvəzinə normal merge davamlı development/release tarixçəsini saxlayır.
 6. Lokal işə `git switch dev && git pull --ff-only origin dev` ilə davam edin.
 
-`.github/workflows/ci.yml` `dev` push-larında və `dev`/`prod` PR-larında işləyir. `prod` hədəfinə yalnız bu repository-nin `dev` branch-indən PR qəbul edilir. CI lint, route type generation, TypeScript, testlər, adi Next.js build və Cloudflare statik export/SEO yoxlamalarını işlədir.
+`.github/workflows/ci.yml` `dev` push-larında və `dev`/`prod` PR-larında işləyir. `prod` hədəfinə yalnız bu repository-nin `dev` branch-indən PR qəbul edilir. CI lint, route type generation, TypeScript, testlər, adi Next.js build və `seo:audit` vasitəsilə həm production, həm preview statik export/SEO yoxlamalarını işlədir. Audit yekunda lokal production-rejimli `out` yaradır; bu, dev-i production kimi deploy etmək icazəsi deyil.
 
 ## GitHub default branch və `prod` ruleset addımları
 
@@ -83,7 +81,7 @@ Git integration ilə bu repository-ni seçin. Bu sənəd Cloudflare hesabına qo
 | Preview variable | `NEXT_PUBLIC_PRODUCTION_BRANCH=prod` |
 | Preview environment | `NEXT_PUBLIC_DEPLOYMENT_ENV=preview` |
 
-Production branch: Pages project → **Settings → Builds → Branch control**. Production build-ləri aktiv saxlayın, preview üçün `dev` seçin. Framework preset `Next.js Static HTML Export` ola bilər, amma standart `npx next build` əmrini `npm run build` ilə əvəz edin: layihənin hazırlıq skripti statik şəkilləri yaradır və yalnız müvəqqəti nüsxədə server API-ni export-dan çıxarır. Təkcə `output: "export"`-u məcburi etmək POST API və şəkil hazırlığı üçün kifayət deyil. Preview `noindex` qalır; canonical production domeninə yönəlir. Production qiymətini ümumi şəkildə preview-yə tətbiq etməyin.
+Production branch: Pages project → **Settings → Builds → Branch control**. Production build-ləri aktiv saxlayın, preview üçün `dev` seçin. Framework preset `Next.js Static HTML Export` ola bilər, amma standart `npx next build` əmrini `npm run build` ilə əvəz edin: layihənin hazırlıq skripti statik şəkilləri yaradır və müvəqqəti nüsxədə export-u aktivləşdirir. Hazırkı formada server POST API yoxdur; FormSubmit birbaşa istifadə olunur. Təkcə `output: "export"`-u məcburi etmək şəkil hazırlığını əvəz etmir. Preview `noindex` qalır; canonical production domeninə yönəlir. Production qiymətini ümumi şəkildə preview-yə tətbiq etməyin.
 
 **Vacib:** Statik frontend mövcud formadan birbaşa FormSubmit AJAX API-yə göndərir. E-poçt üçün Pages Function, server secret, SMTP və ya yeni DNS ayarı lazım deyil; əvvəlki Cloudflare e-poçt backend-i çıxarılıb. İlk göndərişdə mövcud rəsmi poçt qutusuna gələn aktivasiya məktubunu təsdiqləmək lazımdır. Təlimat: [EMAIL_INTEGRATION.md](EMAIL_INTEGRATION.md). Production buraxılışı yalnız ayrıca icazə və yoxlanmış `dev` → `prod` PR ilə edin.
 

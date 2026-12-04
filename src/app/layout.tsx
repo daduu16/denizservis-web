@@ -16,7 +16,7 @@ const manrope = Manrope({ subsets: ["latin", "cyrillic"], display: "swap", varia
 export const metadata: Metadata = {
   ...pageMetadata("/"),
   metadataBase: new URL(siteConfig.url),
-  title: { default: "Paltaryuyan və Qabyuyan Təmiri | DənizServis", template: "%s | DənizServis" },
+  title: { default: "Paltaryuyan və Qabyuyan Təmiri Bakıda | DənizServis", template: "%s | DənizServis" },
   robots: { index: indexableDeployment, follow: true },
   // Keep explicit tel: anchors; prevent iOS from inventing extra phone links.
   formatDetection: { telephone: false },

@@ -46,6 +46,11 @@
 .steps h3 { margin: 4px 0 7px; font-size: 17px; }
 .steps p { margin: 0; font-size: 14px; }
 .textLink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent-dark); font-weight: 800; font-size: 15px; }
+.readingLinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 32px; list-style: none; padding: 0; margin: 20px 0; }
+.readingLinks li { min-width: 0; border-bottom: 1px solid var(--border); }
+.readingLinks a { width: 100%; padding-block: 12px; overflow-wrap: anywhere; }
+.readingLinks svg { flex-shrink: 0; margin-left: auto; }
+.readingLinks a:focus-visible { outline: 3px solid var(--accent-focus); outline-offset: 3px; }
 .closing { padding-block: clamp(40px, 5vw, 70px); background: var(--primary); color: #fff; }
 .closing :global(.section-kicker) { color: var(--accent-light); }
 .closingLayout { display: grid; gap: 28px; align-items: center; }

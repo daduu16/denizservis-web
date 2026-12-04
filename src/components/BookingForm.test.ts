@@ -9,6 +9,13 @@ import { FAQ } from "./FAQ";
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 describe("requested form and page refinements", () => {
+  it("only counts accepted submissions as success and never passes form values to analytics", () => {
+    const source = readFileSync("src/components/BookingForm.tsx", "utf8");
+    expect(source.indexOf('trackAnalyticsEvent("service_form_submit")')).toBeLessThan(source.indexOf('await submitBooking(values)'));
+    expect(source.indexOf('await submitBooking(values)')).toBeLessThan(source.indexOf('trackAnalyticsEvent("service_form_success")'));
+    expect(source.indexOf('} catch (error)')).toBeLessThan(source.indexOf('trackAnalyticsEvent("service_form_error")'));
+    expect([...source.matchAll(/trackAnalyticsEvent\(([^)]+)\)/g)].every(match => /^"[a-z_]+"$/.test(match[1]))).toBe(true);
+  });
   it("submits the unchanged form through FormSubmit without a static-export block or client-side secrets", () => {
     const source = readFileSync("src/components/BookingForm.tsx", "utf8");
     expect(source).toContain('await submitBooking(values)');

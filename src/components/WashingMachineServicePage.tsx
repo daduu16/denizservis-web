@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { services } from "../data/content";
 import { washingMachineBrandRows, washingMachineCareTips, washingMachineCodeGroups, washingMachineContent, washingMachineFaqs, washingMachineProblems } from "../data/washing-machine";
 import { ServiceHero } from "./ServiceHero";
+import { ServiceReading } from "./ServiceReading";
 import { BookingForm } from "./BookingForm";
 import { BrandMarquee } from "./BrandMarquee";
 import { ContactActions } from "./ContactActions";
@@ -116,6 +117,7 @@ export function WashingMachineServicePage() {
         </div>
       </section>
 
+      <ServiceReading appliance="Paltaryuyan" />
       <FAQ items={washingMachineFaqs} showConsultation />
 
       <section className={styles.closing} aria-labelledby="washing-contact-title">

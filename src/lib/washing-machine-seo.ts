@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { siteConfig } from "../config/site";
 import { washingMachineContent, washingMachineFaqs } from "../data/washing-machine";
-import { metadataForPage, organizationNode } from "./seo";
+import { pageMetadata, organizationNode } from "./seo";
+import { serviceAreas } from "../config/business";
 
 export function washingMachineMetadata(): Metadata {
-  return metadataForPage(washingMachineContent.path, washingMachineContent.metaTitle, washingMachineContent.description, "/images/paltaryuyan.png");
+  return pageMetadata(washingMachineContent.path);
 }
 
 export function washingMachineJsonLd() {
@@ -18,7 +19,7 @@ export function washingMachineJsonLd() {
         "@type": "Service", "@id": `${url}#service`, url,
         name: "Paltaryuyan maşın təmiri", serviceType: "Paltaryuyan maşınların diaqnostikası və təmiri",
         description: washingMachineContent.description, provider: { "@id": businessId },
-        areaServed: { "@type": "City", name: "Bakı" },
+        areaServed: serviceAreas.map(name => ({ "@type": "Place", name })),
       },
       {
         "@type": "WebPage", "@id": `${url}#webpage`, url,

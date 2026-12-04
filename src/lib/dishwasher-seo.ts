@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { siteConfig } from "../config/site";
 import { dishwasherContent, dishwasherFaqs } from "../data/dishwasher";
-import { metadataForPage, organizationNode } from "./seo";
+import { organizationNode, pageMetadata } from "./seo";
+import { serviceAreas } from "../config/business";
 export { serializeJsonLd } from "./seo";
 
 export function dishwasherMetadata(): Metadata {
-  return metadataForPage(dishwasherContent.path, dishwasherContent.metaTitle, dishwasherContent.description, "/images/qabyuyan.png");
+  return pageMetadata(dishwasherContent.path);
 }
 
 export function dishwasherJsonLd() {
@@ -19,7 +20,7 @@ export function dishwasherJsonLd() {
         "@type": "Service", "@id": `${url}#service`, url,
         name: "Qabyuyan maşın təmiri", serviceType: "Qabyuyan maşınların diaqnostikası və təmiri",
         description: dishwasherContent.description, provider: { "@id": businessId },
-        areaServed: { "@type": "City", name: "Bakı" },
+        areaServed: serviceAreas.map(name => ({ "@type": "Place", name })),
       },
       {
         "@type": "WebPage", "@id": `${url}#webpage`, url,

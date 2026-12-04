@@ -5,14 +5,15 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { blogPath, blogPosts } from "../src/data/blog.ts";
+import { publicPagePaths, privatePagePaths } from "../src/config/routes.ts";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
 const root = join(project, "out");
 const origin = "https://denizservis.az";
 const indexable = process.env.SEO_EXPECT_INDEXABLE !== "false";
-const expectedPublic = ["/", "/xidmetler/paltaryuyan-temiri", "/xidmetler/qabyuyan-temiri", "/elaqe", "/haqqimizda"];
+const expectedPublic = [...publicPagePaths];
 const blogPaths = ["/blog", ...blogPosts.map(blogPath)];
-const paths = [...expectedPublic, "/mexfilik", ...blogPaths];
+const paths = [...expectedPublic, ...privatePagePaths, ...blogPaths];
 const fileFor = (path) => path === "/" ? "index.html" : `${path.slice(1)}.html`;
 const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&#(\d+);/g, (_, num) => String.fromCodePoint(Number(num)));
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], decode(m[2])]));
@@ -24,6 +25,7 @@ for (const path of paths) {
 }
 
 const results = [];
+const graph = new Map(paths.map(path => [path, new Set()]));
 const titles = new Set(), descriptions = new Set();
 let linksChecked = 0, imagesChecked = 0;
 for (const [path, { html, content, ids }] of pages) {
@@ -59,6 +61,7 @@ for (const [path, { html, content, ids }] of pages) {
     const url = new URL(a.href, origin + path);
     if (url.origin !== origin) continue;
     const destination = pages.get(url.pathname);
+    graph.get(path).add(url.pathname);
     assert.ok(destination, `${path}: unknown internal link ${a.href}`);
     if (url.hash) assert.ok(destination.ids.has(decodeURIComponent(url.hash.slice(1))), `${path}: broken anchor ${a.href}`);
     linksChecked++;
@@ -68,6 +71,10 @@ for (const [path, { html, content, ids }] of pages) {
     assert.ok(Object.hasOwn(image, "alt"), `${path}: image alt missing`);
     assert.ok(image.width && image.height || match[0].includes("position:absolute"), `${path}: image geometry missing`);
     if (image.src?.startsWith("/")) assert.ok((await stat(join(root, image.src))).size > 0, image.src);
+    for (const candidate of (image.srcSet ?? "").split(",")) {
+      const src = candidate.trim().split(/\s+/)[0];
+      if (src?.startsWith("/")) assert.ok((await stat(join(root, src))).size > 0, `${path}: missing srcset ${src}`);
+    }
     imagesChecked++;
   }
   const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])["@graph"] || []);
@@ -75,15 +82,33 @@ for (const [path, { html, content, ids }] of pages) {
     assert.ok(nodes.some((n) => n["@type"] === "Organization" && n.contactPoint?.telephone === "+994705522021"));
     assert.ok(!nodes.some((n) => ["LocalBusiness", "AggregateRating", "Review", "VideoObject"].includes(n["@type"])));
     const knownIds = new Set(nodes.map((node) => node["@id"]).filter(Boolean));
+    assert.equal(knownIds.size, nodes.filter(node => node["@id"]).length, `${path}: duplicate schema entity IDs`);
+    function checkReferences(value) {
+      if (!value || typeof value !== "object") return;
+      if (Object.keys(value).length === 1 && value["@id"]) assert.ok(knownIds.has(value["@id"]), `${path}: unresolved schema reference ${value["@id"]}`);
+      for (const child of Object.values(value)) checkReferences(child);
+    }
+    nodes.forEach(checkReferences);
     for (const node of nodes.filter((node) => node["@type"] === "Service")) assert.ok(knownIds.has(node.provider?.["@id"]));
     const faq = nodes.find((n) => n["@type"] === "FAQPage");
     if (faq) for (const item of faq.mainEntity) { assert.ok(content.includes(item.name)); assert.ok(content.includes(item.acceptedAnswer.text)); }
   }
   const scriptFiles = [...new Set([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map((m) => m[1]))].filter((src) => src.startsWith("/_next/"));
+  for (const match of content.matchAll(/<link\b[^>]*>/g)) {
+    const link = attrs(match[0]);
+    if (["stylesheet", "preload"].includes(link.rel) && link.href?.startsWith("/")) assert.ok((await stat(join(root, link.href))).size > 0, `${path}: missing ${link.href}`);
+  }
+  for (const tag of [...content.matchAll(/<(?:a|link|img)\b[^>]*>/g)]) {
+    const attr = attrs(tag[0]);
+    for (const value of [attr.href, attr.src]) assert.ok(!value || !/https?:\/\/(?:localhost|127\.0\.0\.1|[^/]*\.pages\.dev)(?=[:/]|$)/.test(value), `${path}: non-production URL`);
+  }
   let jsBytes = 0, gzipBytes = 0;
   for (const src of scriptFiles) { const data = await readFile(join(root, decodeURIComponent(src))); jsBytes += data.length; gzipBytes += gzipSync(data).length; }
   results.push({ path, title, canonical: canonical[0].href, indexable: shouldIndex, h1: 1, schemaTypes: nodes.map((n) => n["@type"]), jsBytes, gzipBytes });
 }
+const visited = new Set(["/"]), queue = ["/"];
+while (queue.length) for (const target of graph.get(queue.shift())) if (!visited.has(target)) { visited.add(target); queue.push(target); }
+for (const path of [...expectedPublic, ...blogPaths]) assert.ok(visited.has(path), `${path}: orphan page, no crawlable path from homepage`);
 const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => decode(m[1]));
 assert.deepEqual([...locations].sort(), indexable ? [...expectedPublic, ...blogPaths].map((path) => origin + path).sort() : []);
