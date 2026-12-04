@@ -1,12 +1,13 @@
 import { contactConfig } from "../config/contact";
+import { seoPages } from "../config/seo";
 
 export const washingMachineContent = {
   path: "/xidmetler/paltaryuyan-temiri",
   title: "Paltaryuyan Maşın Təmiri - DənizServis",
   lead: "Su boşalmır, paltarlar sıxılmır və ya maşın güclü səs çıxarır? Problemi bizə bildirin.",
-  metaTitle: "Bakıda Paltaryuyan Maşın Təmiri | DənizServis",
+  metaTitle: seoPages[1].title,
   description: `Bakıda paltaryuyan maşın təmiri: su boşaltma, sıxma, baraban və elektron plata nasazlıqları. Marka və modeli bildirin. DənizServis: ${contactConfig.phone}.`,
-  updated: "2026-11-01",
+  updated: "2026-12-04",
 } as const;
 
 export const washingMachineProblems = [

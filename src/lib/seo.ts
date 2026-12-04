@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { canonicalOrigin, indexableDeployment, seoPages, type PublicPagePath } from "../config/seo";
 import { normalizePhone, siteConfig } from "../config/site";
+import { serviceAreas } from "../config/business";
 
-export const absoluteUrl = (path: string) => path === "/" ? `${canonicalOrigin}/` : `${canonicalOrigin}${path}`;
+export function absoluteUrl(path: string) {
+  // Fail builds on foreign origins, queries, traversal or ambiguous canonical paths.
+  if (!path.startsWith("/") || path.startsWith("//") || /[?#\\\s]/.test(path) || /%2[fFeE]|%5[cC]/.test(path) || path.split("/").some(part => part === "." || part === "..")) throw new Error(`Invalid canonical path: ${path}`);
+  return new URL(path === "/" ? "/" : path.replace(/\/+$/, ""), canonicalOrigin).href;
+}
 
 export function pageMetadata(path: PublicPagePath): Metadata {
   const page = seoPages.find((item) => item.path === path)!;
-  return metadataForPage(path, page.title, page.description);
+  const image = path === "/xidmetler/paltaryuyan-temiri" ? "/images/paltaryuyan.png" : path === "/xidmetler/qabyuyan-temiri" ? "/images/qabyuyan.png" : "/images/denizservis-hero.png";
+  return metadataForPage(path, page.title, page.description, image);
 }
 
 export function metadataForPage(path: string, title: string, description: string, image = "/images/denizservis-hero.png", noindex = false): Metadata {
@@ -27,8 +33,10 @@ export function organizationNode() {
     logo: { "@type": "ImageObject", url: absoluteUrl("/images/denizservis-logo-v5.png") },
     telephone: normalizePhone(siteConfig.phone),
     email: siteConfig.email,
+    sameAs: siteConfig.socialLinks.map(link => link.url),
+    areaServed: serviceAreas.map(name => ({ "@type": "Place", name })),
     contactPoint: { "@type": "ContactPoint", telephone: normalizePhone(siteConfig.phone), email: siteConfig.email, contactType: "customer service", availableLanguage: ["az"] },
-    // Do not invent a street address, opening hours, rating, social profile or accreditation.
+    // No unverified street address, opening hours, rating or accreditation.
   };
 }
 

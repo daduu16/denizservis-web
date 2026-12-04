@@ -2,11 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { T } from "@/components/LanguageProvider";
 import { LocalizedImage } from "@/components/LocalizedElements";
-import { blogPath, type BlogPost } from "@/data/blog";
+import type { BlogPost } from "@/data/blog";
 import styles from "./Blog.module.css";
 
-export function BlogCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
-  return <Link href={blogPath(post)} className={`${styles.card} ${featured ? styles.featured : ""}`}>
+export type BlogSummary = Pick<BlogPost, "slug" | "category" | "title" | "excerpt" | "appliance" | "image" | "alt" | "imageKind">;
+
+export function BlogCard({ post, featured = false }: { post: BlogSummary; featured?: boolean }) {
+  return <Link href={`/blog/${post.slug}`} className={`${styles.card} ${featured ? styles.featured : ""}`}>
     <div className={`${styles.cardVisual} ${post.imageKind === "editorial" ? styles.editorialVisual : ""}`}>
       <LocalizedImage src={post.image} alt={post.alt} fill sizes={featured ? "(min-width: 900px) 700px, 92vw" : "(min-width: 900px) 160px, (min-width: 600px) 30vw, 92vw"} className={styles.cardImage} priority={featured} />
     </div>

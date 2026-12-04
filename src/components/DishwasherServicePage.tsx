@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { services } from "../data/content";
 import { dishwasherBrandRows, dishwasherCareTips, dishwasherCodeGroups, dishwasherContent, dishwasherFaqs, dishwasherProblems } from "../data/dishwasher";
 import { ServiceHero } from "./ServiceHero";
+import { ServiceReading } from "./ServiceReading";
 import { BookingForm } from "./BookingForm";
 import { BrandMarquee } from "./BrandMarquee";
 import { ContactActions } from "./ContactActions";
@@ -79,6 +80,7 @@ export function DishwasherServicePage() {
 
       <section className={styles.section} aria-labelledby="care-title"><div className={`container ${styles.twoColumns}`}><div><span className="section-kicker"><T>Gündəlik qulluq</T></span><h2 id="care-title"><T>Qabyuyan maşının ömrünü uzatmaq üçün</T></h2><ul className={styles.checkList}>{dishwasherCareTips.map((tip) => <li key={tip}><ShieldCheck size={19} aria-hidden="true" /><T>{tip}</T></li>)}</ul></div><aside className={styles.infoPanel}><span className="section-kicker"><T>Xidmət ərazisi</T></span><h3><T>Bakı və yaxın ərazilərdən müraciət</T></h3><p><T>Bakı, Sumqayıt, Xırdalan və Abşeron ərazisindən müraciət edirsinizsə, ünvanınızı bildirin. Həmin ərazi üzrə səfər və xidmət imkanını əvvəlcədən dəqiqləşdirək.</T></p><p><T>Qabyuyanla yanaşı paltaryuyanda da problem var?</T></p><Link href="/xidmetler/paltaryuyan-temiri" className={styles.textLink}><T>Paltaryuyan təmiri </T><ArrowUpRight size={17} aria-hidden="true" /></Link></aside></div></section>
 
+      <ServiceReading appliance="Qabyuyan" />
       <FAQ items={dishwasherFaqs} showConsultation />
 
       <section className={styles.closing} aria-labelledby="dishwasher-contact-title"><div className={`container ${styles.closingLayout}`}><div><span className="section-kicker"><T>DənizServis ilə əlaqə</T></span><h2 id="dishwasher-contact-title"><T>Qabyuyan maşınınızda problem var?</T></h2><p><T>Marka, model və nasazlığı bildirin. Uyğun yoxlama və təmir imkanlarını birlikdə dəqiqləşdirək.</T></p><Link href="/elaqe" className={styles.closingLink}><T>Əlaqə səhifəsi </T><ArrowUpRight size={17} aria-hidden="true" /></Link><a href={siteConfig.emailHref} className={styles.closingEmail}><Mail size={19} aria-hidden="true" /><span>{siteConfig.email}</span></a></div><div className={styles.closingActions}><ContactActions bookingHref={`${dishwasherContent.path}#sifaris`} /><WhatsAppButton variant="inline" /></div></div></section>

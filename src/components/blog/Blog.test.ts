@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { BlogIndex } from "./BlogIndex";
 import { BlogArticle } from "./BlogArticle";
 import { blogPosts, blogPath, blogPost, readingMinutes, relatedBlogPosts } from "../../data/blog";
@@ -16,6 +16,19 @@ import ru from "../../i18n/blog.ru.json";
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("404"); }, usePathname: () => "/blog" }));
 
 describe("responsive editorial blog", () => {
+  it("keeps full article data outside the listing client boundary", () => {
+    const element = BlogIndex();
+    expect(element.props.posts).toHaveLength(blogPosts.length);
+    for (const summary of element.props.posts) {
+      expect(summary).not.toHaveProperty("sections");
+      expect(summary).not.toHaveProperty("intro");
+      expect(summary).not.toHaveProperty("sources");
+    }
+    for (const file of ["BlogLibrary.tsx", "BlogCard.tsx"]) {
+      const source = readFileSync(`src/components/blog/${file}`, "utf8");
+      expect(source).not.toMatch(/import\s*\{[^}]*\bblogPosts\b/);
+    }
+  });
   it("publishes three brand-specific dishwasher code guides with distinct covers and official sources", () => {
     const guides = [
       { brand: "Bosch", slug: "bosch-qabyuyan-xeta-kodlari", host: "bosch-home.com", codes: ["E15", "E24 / E:24", "E25 / E:25", "E09", "E18"] },

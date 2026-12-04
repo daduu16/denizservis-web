@@ -1,12 +1,13 @@
 import { contactConfig } from "../config/contact";
+import { seoPages } from "../config/seo";
 
 export const dishwasherContent = {
   path: "/xidmetler/qabyuyan-temiri",
   title: "Qabyuyan Maşın Təmiri - DənizServis",
   lead: "Su boşalmır, qablar təmiz yuyulmur və ya xəta kodu görünür? Problemi bizə bildirin.",
-  metaTitle: "Bakıda Qabyuyan Maşın Təmiri | DənizServis",
+  metaTitle: seoPages[2].title,
   description: `Bakıda qabyuyan maşın təmiri: su boşaltma, isitmə və elektron plata nasazlıqları. Marka və modeli bildirin. DənizServis: ${contactConfig.phone}.`,
-  updated: "2026-10-31",
+  updated: "2026-12-04",
 } as const;
 
 export const dishwasherProblems = [

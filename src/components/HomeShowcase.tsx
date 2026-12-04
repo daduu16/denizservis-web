@@ -21,7 +21,7 @@ export function HomeShowcase() {
             {services.map((service) => (
               <Link href={`/xidmetler/${service.slug}`} className="showcase-card" aria-label={`${service.title} haqqında ətraflı`} key={service.slug}>
                 <div className="showcase-card-image">
-                  <Image src={service.image} alt={service.alt} fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 24vw" className="object-contain" />
+                  <Image src={service.image} alt={service.alt} fill sizes="(min-width: 1024px) 270px, 225px" className="object-contain" />
                 </div>
                 <div className="showcase-card-body">
                   <h3><T>{service.title}</T></h3>
