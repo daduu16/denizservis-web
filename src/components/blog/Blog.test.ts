@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { BlogIndex } from "./BlogIndex";
 import { BlogArticle } from "./BlogArticle";
 import { blogPosts, blogPath, blogPost, readingMinutes, relatedBlogPosts } from "../../data/blog";
@@ -16,6 +16,44 @@ import ru from "../../i18n/blog.ru.json";
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("404"); }, usePathname: () => "/blog" }));
 
 describe("responsive editorial blog", () => {
+  it("adds three model-specific dishwasher guides without reusing old covers or generic code mappings", () => {
+    const guides = [
+      { slug: "beko-bdfn26430x-qabyuyan-xeta-kodlari", model: "BDFN26430X", host: "beko.com", codes: ["E:01", "E:02"] },
+      { slug: "electrolux-ees47310l-qabyuyan-xeta-kodlari", model: "EES47310L", host: "electrolux-medialibrary.com", codes: ["i10 / i11", "i20", "i30", "i61 / i69"] },
+      { slug: "siemens-sn23hi60ce-qabyuyan-xeta-kodlari", model: "SN23HI60CE", host: "bsh-group.com", codes: ["E:32-00", "E:61-03", "E:61-02", "E:92-40", "E:30-00", "E:31-00"] },
+    ];
+    expect(blogPosts.slice(0, 3).map(post => post.slug)).toEqual(guides.map(guide => guide.slug));
+    expect(new Set(blogPosts.slice(0, 3).map(post => post.image)).size).toBe(3);
+    for (const guide of guides) {
+      const post = blogPost(guide.slug)!;
+      expect(post.appliance).toBe("Qabyuyan");
+      expect(post.category).toBe("Xəta kodları");
+      expect(post.title).toContain(guide.model);
+      expect(post.sections).toHaveLength(4);
+      expect(post.sections.flatMap(section => section.codes ?? []).map(item => item.code)).toEqual(guide.codes);
+      expect(post.sources!.some(source => new URL(source.url).hostname.endsWith(guide.host))).toBe(true);
+      expect(post.note.toLowerCase()).toContain("konseptual");
+      expect(blogPosts.filter(other => other.image === post.image)).toHaveLength(1);
+      const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+      for (const code of guide.codes) expect(html).toContain(code);
+      expect(html).toContain('href="/xidmetler/qabyuyan-temiri"');
+    }
+    const siemens = blogPost(guides[2].slug)!;
+    expect(siemens.sections.flatMap(section => section.codes ?? []).some(item => item.code === "E24" || item.code === "E15")).toBe(false);
+  });
+  it("keeps full article data outside the listing client boundary", () => {
+    const element = BlogIndex();
+    expect(element.props.posts).toHaveLength(blogPosts.length);
+    for (const summary of element.props.posts) {
+      expect(summary).not.toHaveProperty("sections");
+      expect(summary).not.toHaveProperty("intro");
+      expect(summary).not.toHaveProperty("sources");
+    }
+    for (const file of ["BlogLibrary.tsx", "BlogCard.tsx"]) {
+      const source = readFileSync(`src/components/blog/${file}`, "utf8");
+      expect(source).not.toMatch(/import\s*\{[^}]*\bblogPosts\b/);
+    }
+  });
   it("publishes three brand-specific dishwasher code guides with distinct covers and official sources", () => {
     const guides = [
       { brand: "Bosch", slug: "bosch-qabyuyan-xeta-kodlari", host: "bosch-home.com", codes: ["E15", "E24 / E:24", "E25 / E:25", "E09", "E18"] },

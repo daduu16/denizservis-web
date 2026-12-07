@@ -9,7 +9,7 @@ export function ServiceHero({ service, title, description }: { service: (typeof 
   return (
     <section className={`${styles.hero} ${title ? styles.seoHero : ""}`} aria-labelledby="service-hero-title">
       <div className={styles.media}>
-        <Image src={service.image} alt={service.alt} fill priority sizes="(min-width: 1150px) 620px, (min-width: 1024px) 54vw, (min-width: 829px) 580px, (min-width: 768px) 70vw, 88vw" className={styles.photo} />
+        <Image src={service.image} alt={service.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1150px) 620px, (min-width: 1024px) 54vw, (min-width: 829px) 580px, (min-width: 768px) 70vw, 88vw" className={styles.photo} />
       </div>
       <div className={`container ${styles.layout}`}>
         <div className={styles.copy}>

@@ -21,7 +21,7 @@ export const indexableDeployment = isIndexableDeployment({
 
 // Only published pages belong here. Add real content before activating another route.
 export const seoPages = [
-  { path: "/", title: "Paltaryuyan və Qabyuyan Təmiri | DənizServis", description: `Bakıda paltaryuyan və qabyuyan təmiri üçün DənizServis ilə əlaqə saxlayın. Nasazlığı, marka və modeli bildirin. Zəng və WhatsApp: ${contactConfig.phone}.` },
+  { path: "/", title: "Paltaryuyan və Qabyuyan Təmiri Bakıda | DənizServis", description: `Bakıda paltaryuyan və qabyuyan təmiri üçün DənizServis ilə əlaqə saxlayın. Nasazlığı, marka və modeli bildirin. Zəng və WhatsApp: ${contactConfig.phone}.` },
   { path: "/xidmetler/paltaryuyan-temiri", title: "Bakıda Paltaryuyan Maşın Təmiri | DənizServis", description: `Bakıda paltaryuyan maşın təmiri: su boşaltma, sıxma, baraban və elektron plata nasazlıqları. Marka və modeli bildirin. DənizServis: ${contactConfig.phone}.` },
   { path: "/xidmetler/qabyuyan-temiri", title: "Bakıda Qabyuyan Maşın Təmiri | DənizServis", description: `Bakıda qabyuyan maşın təmiri: su boşaltma, isitmə və elektron plata nasazlıqları. Marka və modeli bildirin. DənizServis: ${contactConfig.phone}.` },
   { path: "/elaqe", title: "Əlaqə və Usta Sifarişi | DənizServis", description: `DənizServis ilə əlaqə: ${contactConfig.phone}. Bakıda paltaryuyan və qabyuyan təmiri üçün zəng edin, WhatsApp-a yazın və xidmət şərtlərini dəqiqləşdirin.` },

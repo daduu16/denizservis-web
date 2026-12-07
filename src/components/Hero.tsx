@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-media">
-        <Image src="/images/denizservis-hero.png" alt="Paltaryuyan maşını yoxlayan DənizServis ustası" fill priority sizes="(min-width: 1024px) 66vw, 100vw" className="hero-photo" />
+        <Image src="/images/denizservis-hero.png" alt="Paltaryuyan maşını yoxlayan DənizServis ustası" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 66vw, 100vw" className="hero-photo" />
       </div>
       <div className={styles.warranty}>
         <ShieldCheck className={styles.seal} aria-hidden="true" />
