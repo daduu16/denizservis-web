@@ -13,6 +13,91 @@ export type BlogPost = {
 // Published editorial guides, not reviewed repair instructions. No rankings, tariffs or warranty promises.
 export const blogPosts: BlogPost[] = [
   {
+    slug: "beko-bdfn26430x-qabyuyan-xeta-kodlari", category: "Xəta kodları", appliance: "Qabyuyan",
+    title: "Beko BDFN26430X: E:01 və E:02 eyni problem deyil",
+    excerpt: "Beko BDFN26430X modelində E:01 daşma və ya sızma, E:02 isə su təchizatı xəbərdarlığıdır. İki kodu ayırın, təhlükəsiz növbəti addımı seçin.",
+    intro: "Beko qabyuyanda E:01 ilə E:02-ni qarışdırmaq olmaz: birində artıq su və ya sızma aşkarlanır, digərində maşına su gəlmir. Bu yazı BDFN26430X üçün yayımlanmış rəsmi BDFN/DFN/FGS təlimatına əsaslanır. Başqa Beko modelinə kodları avtomatik tətbiq etməyin.",
+    image: "/images/blog-beko-bdfn26430x-codes.webp", alt: "Beko kod bələdçisi üçün isti tonlu mətbəxdə qapısı bağlı qabyuyanın konseptual təsviri", imageKind: "editorial",
+    sections: [
+      {
+        id: "beko-iki-xeberdarliq", title: "Əvvəl kodu dəqiq oxuyun",
+        text: "Ekranın fotosunu təhlükəsiz məsafədən çəkin. BDFN26430X model adını cihazın əlçatan etiketində yoxlayın; qabyuyanı yerindən çıxarmayın. Kodun yanında iki nöqtə varsa, onu da qeyd edin.",
+        codes: [
+          { code: "E:01", meaning: "Artıq su girişi və ya sızma səbəbindən daşma xəbərdarlığı aktivləşib.", action: "Əlçatan su kranını təhlükəsizdirsə bağlayın. Kodu təkrar resetlə gizlətməyin; xəbərdarlıq qalırsa servis yoxlaması tələb edin." },
+          { code: "E:02", meaning: "Su təchizatı kəsilib və ya giriş kranı açılmadığı üçün maşına su daxil olmur.", action: "Evdə suyun olub-olmadığına və əlçatan krana baxın. Şlanqı sökməyin; su bərpa olunsa da kod qalırsa modeli və əlaməti bildirin." },
+        ],
+      },
+      { id: "beko-neye-baxmaq", title: "Su gəlmir, yoxsa su sızır?", text: "Müşahidənizi koddan ayrı yazın: döşəmə qurudurmu, maşın su götürmədən dayanırmı, yoxsa altında su görünür? Sızma varsa yeni proqram başlatmayın. Yaş prizə və kabelə toxunmayın, cihazı əyib suyu çıxarmağa çalışmayın." },
+      { id: "beko-reset-serhedi", title: "E:01 sönəndə təmir bitmiş sayılırmı?", text: "Xeyr. Xəbərdarlığın itməsi ilə səbəbin aradan qaldırılmasını eyniləşdirməyin. Problemin nə vaxt yarandığını və təkrarlanıb-təkrarlanmadığını qeyd etmək, təsadüfi hissə sifarişindən daha faydalıdır. Kod təkbaşına nasaz detalın adını göstərmir." },
+      { id: "beko-muraciet", title: "Modelə uyğun yoxlama istəyin", text: "DənizServis ilə danışarkən model adını, tam kodu və görünən əlaməti bildirin. Diaqnostika və mümkün təmir şərtlərini əvvəlcədən dəqiqləşdirin. Bu məlumat bələdçisidir; istehsalçının rəsmi servis tərəfdaşlığı iddiası deyil." },
+    ],
+    note: "Bu üz qabığı konseptualdır, BDFN26430X-in dəqiq məhsul fotosu deyil. Kod izahları göstərilən təlimata aiddir; daxili su və elektrik hissələrini ustaya həvalə edin.",
+    sources: [
+      { label: "Beko BDFN26430X: rəsmi istifadəçi təlimatı, 37-ci səhifə", url: "https://www.beko.com/content/dam/serbia-rs-aem/serbia-rs-aemProductCatalog/product-documents/7612902677-BDFN26430X/en-US-7612902677-202403210830439-User-Manual---File-Longen-US.pdf#page=37" },
+      { label: "Beko BDFN26430X: rəsmi model və sənədlər", url: "https://www.beko.com/rs-sr/proizvodi/samostojece-masine-za-pranje-sudova/samostojeca-masina-za-pranje-sudova-14-kapacitet-pranja-standardna-sirina-bdfn26430x" },
+    ],
+  },
+  {
+    slug: "electrolux-ees47310l-qabyuyan-xeta-kodlari", category: "Xəta kodları", appliance: "Qabyuyan",
+    title: "Electrolux EES47310L: i10, i20, i30 və temperatur kodları",
+    excerpt: "EES47310L su götürmür, suyu boşaltmır, yoxsa i30 göstərir? Electrolux kodlarını model və PNC məlumatı ilə düzgün ayırmağın qısa bələdçisi.",
+    intro: "Electrolux EES47310L-də i10/i11 su girişini, i20 boşaltmanı, i30 isə daşmadan qorunmanı bildirir. i61 və i69 ayrıca temperatur xəbərdarlıqlarıdır. Bunlar eyni hissənin nasazlığı demək deyil; kodu öz modelinizin təlimatı ilə tutuşdurun.",
+    image: "/images/blog-electrolux-ees47310l-codes.webp", alt: "Electrolux kod bələdçisi üçün açıq rəngli mətbəxdə inteqrasiya edilmiş qabyuyanın konseptual təsviri", imageKind: "editorial",
+    sections: [
+      { id: "electrolux-model-pnc", title: "Tək marka yox, model və PNC də vacibdir", text: "Model adı EES47310L, PNC isə məhsulun identifikasiya məlumatıdır. Təlimat PNC-nin qapıdakı məlumat etiketində olduğunu göstərir. Etiket təhlükəsiz əlçatandırsa şəklini çəkin; korpusu sökməyə ehtiyac yoxdur." },
+      {
+        id: "electrolux-kodlar", title: "Dörd vəziyyət, dörd fərqli istiqamət",
+        text: "Aşağıdakı qruplar bu modelin rəsmi nasazlıq cədvəlinə əsaslanır. Siyahı bütün Electrolux qabyuyanları üçün universal deyil.",
+        codes: [
+          { code: "i10 / i11", meaning: "Cihaz lazımi şəkildə su ilə dolmur.", action: "Evdə su təchizatını və əlçatan giriş kranını yoxlayın. Cihazı çəkib şlanq və filtr birləşmələrini ayırmayın." },
+          { code: "i20", meaning: "Cihaz suyu boşalda bilmir.", action: "İçəridə su qaldığını qeyd edin. Filtrə qulluq yalnız cihaz söndürülüb elektrikdən ayrıldıqdan və su soyuduqdan sonra, öz təlimatına uyğun aparılmalıdır." },
+          { code: "i30", meaning: "Daşmadan qorunma qurğusu aktivdir.", action: "Su kranını təhlükəsizdirsə bağlayın, cihazı yenidən işlətməyin. Sızmanın səbəbini texniki yoxlama ilə dəqiqləşdirin." },
+          { code: "i61 / i69", meaning: "Daxili su temperaturu həddən artıq yüksəkdir və ya temperatur sensorunda problem var.", action: "Qızdırıcı və sensoru özünüz yoxlamayın. Tam kodu servisə bildirin; təkcə bu xəbərdarlıq hissə dəyişmək üçün əsas deyil." },
+        ],
+      },
+      { id: "electrolux-musahide", title: "Bir cümləlik düzgün problem təsviri", text: "Məsələn: “EES47310L, i20, proqram sonunda içəridə su qalır”. Model, kod və müşahidəni belə ayırmaq söhbəti aydınlaşdırır. “Nasos yanıb” kimi əvvəlcədən diaqnoz yazmağa ehtiyac yoxdur." },
+      { id: "electrolux-dayanmaq", title: "Hansı halda dayandırmaq lazımdır?", text: "Sızma, yanıq qoxusu və ya elektrik qoruyucusunun açılması varsa istifadəni davam etdirməyin. Yaş elektrik hissələrinə toxunmayın. Təkrarlanan xəbərdarlığı və ya cədvəldə olmayan kodu DənizServis ilə müzakirə edib yoxlama şərtlərini dəqiqləşdirə bilərsiniz." },
+    ],
+    note: "Konseptual üz qabığı dəqiq EES47310L məhsul fotosu deyil. Kodlar göstərilən model təlimatından seçilib; bu bələdçi diaqnostikanı və istehsalçı təlimatını əvəz etmir.",
+    sources: [
+      { label: "Electrolux EES47310L: rəsmi təlimat, nasazlıq cədvəli və PNC", url: "https://api.electrolux-medialibrary.com/asset/3d9ef57c-9c9d-45e3-a669-4cb2e3509af3/E4RM3Q/0db0bab0-6dac-42c3-97e6-e405dd422fc9/ORIGINAL/0db0bab0-6dac-42c3-97e6-e405dd422fc9.pdf#page=22" },
+      { label: "Electrolux: i20 boşaltma xəbərdarlığı", url: "https://owner.electrolux.com/support-articles/article/1830367-dishwasher-error-code-i20-unit-did-not-drain-properly" },
+    ],
+  },
+  {
+    slug: "siemens-sn23hi60ce-qabyuyan-xeta-kodlari", category: "Xəta kodları", appliance: "Qabyuyan",
+    title: "Siemens SN23HI60CE: E:32-00, E:61-03 və uzun xəta kodları",
+    excerpt: "Siemens ekranında kod hissə-hissə görünür? SN23HI60CE modelinin su girişi, boşaltma, filtr və su qorunması kodlarını tam yazılışı ilə tanıyın.",
+    intro: "SN23HI60CE üçün göstərilən təlimatda E:32-00 və E:61-03 kimi uzun kodlar var. Ekran onları növbə ilə göstərə bilər; yalnız ilk iki rəqəmi qeyd etməklə məlumat itir. Bu yazıda köhnə E24/E15 siyahısını bütün Siemens modellərinə tətbiq etmirik.",
+    image: "/images/blog-siemens-sn23hi60ce-codes.webp", alt: "Siemens uzun kod bələdçisi üçün tünd mətbəxdə qabyuyanın idarəetmə panelinin konseptual təsviri", imageKind: "editorial",
+    sections: [
+      { id: "siemens-uzun-kod", title: "Kod dəyişir, yoxsa hissələri növbələnir?", text: "Ekrandakı tam ardıcıllığı qısa videoya çəkin. E-Nr model nömrəsini və FD məlumatını əlçatan etiketdən qeyd edin. Eyni ailədə belə təlimat versiyası fərqlənə bilər; aşağıdakı izahlar SN23HI60CE təlimatının 41–42-ci səhifələrinə aiddir." },
+      {
+        id: "siemens-su-yolu", title: "Su girişi ilə boşaltmanı ayırın",
+        text: "Su gəlməməsi və çirkli suyun çıxmaması ayrı yoxlama istiqamətləridir.",
+        codes: [
+          { code: "E:32-00", meaning: "Su girişində problem: kran, şlanq və ya giriş filtrində maneə ola bilər.", action: "Evdə suyun olub-olmadığına və əlçatan krana baxın. AquaStop birləşməsini sökməyin." },
+          { code: "E:61-03", meaning: "Su boşalmır; çıxış yolu və ya nasos qapağı ilə bağlı problem mümkündür.", action: "Suyun içəridə qalıb-qalmadığını bildirin. Nasosa əl salmayın; səbəbi yoxlamadan hissə almayın." },
+          { code: "E:61-02", meaning: "Boşaltma nasosunda maneə və ya qapağın düzgün oturmaması mümkündür.", action: "Kodun son rəqəmlərini də qeyd edin və modelə uyğun texniki yoxlama istəyin." },
+        ],
+      },
+      {
+        id: "siemens-filtr-qorunma", title: "Filtr xəbərdarlığı ilə su qorunması eyni deyil",
+        text: "Bu iki qrup üçün eyni reset məsləhətini vermək düzgün deyil.",
+        codes: [
+          { code: "E:92-40", meaning: "Filtrlər çirklənib və ya tutulub.", action: "Filtrə yalnız cihaz söndürülüb elektrikdən ayrıldıqdan, su soyuduqdan sonra təlimata uyğun qulluq edin." },
+          { code: "E:30-00", meaning: "Su qorunması sistemi aktivləşib.", action: "Su kranını təhlükəsizdirsə bağlayın və servisə müraciət edin. Cihazı əyməyin, təkrar proqram başlatmayın." },
+          { code: "E:31-00", meaning: "Su qorunması sistemi aktivləşib.", action: "Su kranını təhlükəsizdirsə bağlayın və servisə müraciət edin. Cihazı əyməyin, təkrar proqram başlatmayın." },
+        ],
+      },
+      { id: "siemens-razilasma", title: "Tam kodla müraciət edin", text: "DənizServis-ə model və tam kodu yazın, görünən əlaməti əlavə edin. Təmir imkanını və şərtlərini yoxlamaya əsasən razılaşdırın. Kodu silmək öz-özlüyündə təmir deyil; daxili elektrik və mexaniki hissələrə müdaxilə etməyin." },
+    ],
+    note: "Şəkil konseptualdır, SN23HI60CE-in dəqiq məhsul fotosu deyil. Kodlar bu təlimata aiddir; başqa E-Nr və sənəd versiyası üçün öz istehsalçı təlimatınızı yoxlayın.",
+    sources: [
+      { label: "Siemens SN23HI60CE: rəsmi təlimat, xəta kodları, səhifə 41–42", url: "https://media3.bsh-group.com/Documents/9001516347_A.pdf#page=41" },
+    ],
+  },
+  {
     "slug": "bosch-qabyuyan-xeta-kodlari",
     "category": "Xəta kodları",
     "appliance": "Qabyuyan",

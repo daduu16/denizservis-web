@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "mode": "built-in image_gen, one generation per cover",
+  "processing": "Format conversion to 1440×960 WebP, quality 82; generated PNG originals preserved outside the repository.",
+  "disclosure": "AI-generated conceptual covers, not exact model photographs or evidence of actual repairs.",
+  "covers": [
+    {
+      "asset": "public/images/blog-beko-bdfn26430x-codes.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial cover for a dishwasher fault-code guide. Subject: a modern freestanding stainless steel dishwasher, closed door, dark control strip at top, in a warm oak and muted sage kitchen. Framing: close three-quarter view, full dishwasher visible and prominent, soft morning light, detailed brushed metal and real kitchen textures. Tasteful editorial product photograph, not an advertisement. No people, no tools, no water leak, no text, no logos, no visible error code, no watermark. Conceptual appliance illustration, not an exact product/model photograph. Make a single image, not a collage. Save a local copy and report its filesystem path."
+    },
+    {
+      "asset": "public/images/blog-electrolux-ees47310l-codes.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial cover for an integrated dishwasher troubleshooting guide. A modern fully integrated dishwasher with its door lowered halfway and neatly arranged white bowls and a few clear glasses in its upper basket, visible top-edge controls but no readable text or codes. Bright airy ivory kitchen with pale stone countertop, soft daylight, close eye-level front three-quarter framing. Product fills most of image, refined realistic stainless interior textures. Visually different from a closed freestanding dishwasher. No people, no tools, no logos, no watermark, no flooding. Conceptual illustration, not a factual exact-model photo. A single image, not a collage. Save a local copy and report its filesystem path."
+    },
+    {
+      "asset": "public/images/blog-siemens-sn23hi60ce-codes.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: landscape 3:2 editorial cover for a modern dishwasher extended-error-code guide. Dramatic but calm close-up photograph of the upper front of a modern stainless freestanding dishwasher with a clean black digital control panel, shot diagonally at eye level in a charcoal and deep navy kitchen, cool window light and soft metal reflections. Show the upper half and part of the dishwasher door, appliance unmistakably dishwasher, not washing machine. Display screen dark/unlit, no text, no fake error codes, no brand logos, no people, no tools, no water leak, no watermark. Premium realistic appliance editorial concept, not an exact model photo. Single image, not a collage. Save a local copy and report its filesystem path."
+    }
+  ]
+}
