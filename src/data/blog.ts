@@ -6,12 +6,109 @@ export type BlogPost = {
   appliance: "Qabyuyan" | "Paltaryuyan";
   image: string; alt: string; sections: BlogSection[]; note: string;
   imageKind?: "editorial";
+  imageCredit?: { author: string; sourceUrl: string; license: string; licenseUrl: string };
   source?: { label: string; url: string };
   sources?: { label: string; url: string }[];
 };
 
 // Published editorial guides, not reviewed repair instructions. No rankings, tariffs or warranty promises.
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "lg-paltaryuyan-le-kodu", category: "Xəta kodları", appliance: "Paltaryuyan",
+    title: "LG paltaryuyan LE kodu: baraban niyə fırlanmır?",
+    excerpt: "LG maşında LE görünürsə, bu dərhal motorun yanması demək deyil. Artıq yükü, fırlanma maneəsini və servis tələb edən vəziyyətləri ayırın.",
+    intro: "LE, LG ön yükləməli paltaryuyanlarda barabanın normal fırlana bilmədiyini bildirən motorla əlaqəli xəbərdarlıqdır. Həddindən artıq camaşır və yad cisim kimi səbəblər mümkündür. Kod təkbaşına motorun, sensorun və ya platanın dəyişdirilməli olduğunu sübut etmir.",
+    image: "/images/blog-lg-washer-le.webp", alt: "LG Direct Drive paltaryuyanın ön paneli və barabanı",
+    imageCredit: { author: "LGEPR", sourceUrl: "https://www.flickr.com/photos/lge/6474402879/", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    sections: [
+      { id: "le-menasi", title: "LE kodunu IE ilə qarışdırmayın", text: "Ekranın fotosuna baxıb ilk hərfin L, yoxsa I olduğunu dəqiqləşdirin. LE fırlanma, IE isə su girişi istiqamətində xəbərdarlıqdır. Bu yazı LE haqqındadır; qabyuyanın eyni hərfli kodunu da paltaryuyana aid etməyin.", codes: [
+        { code: "LE", meaning: "Barabanın fırlanması və motorun işi normal getmir.", action: "Proqramı dayandırın, yükü qiymətləndirin və konkret modelin təlimatına baxın." },
+      ] },
+      { id: "le-yuk", title: "İlk sual: baraban həddən artıq doludurmu?", text: "İri yorğanı adi camaşır proqramında yumaqla uyğun yataq dəsti proqramını seçmək eyni deyil. LG artıq yükün motoru çətinləşdirə biləcəyini bildirir. Qapı təhlükəsiz açıldıqda yükü azaldın; proqramı və tutumu model təlimatına uyğun seçin.", points: ["Qapını kilidli vəziyyətdə zorlamayın.", "Cihazı söndürüb elektrikdən ayırmadan barabanda yad cisim axtarmayın.", "Sıxılmış əşyanı alətlə dartmayın və barabanı güc tətbiq edərək çevirməyin."] },
+      { id: "le-yeniden-baslatma", title: "Söndürüb yandırmaq nə vaxt məntiqlidir?", text: "LG-nin göstərilən ön yükləməli maşın bələdçisi müvəqqəti xəta üçün elektrikdən ayırıb 5 dəqiqə gözləməyi təklif edir. Bu, bütün modellərə aid təmir üsulu deyil. Sızma, yanıq qoxusu və ya qeyri-adi güclü səs varsa sınaq proqramı başlatmayın; təhlükəsizdirsə suyu bağlayın və texniki yardım alın." },
+      { id: "le-servis", title: "LE yenə çıxırsa, hissə almağa tələsməyin", text: "Normal yükdə xəbərdarlıq qayıdırsa, yoxlama tələb olunur. Modeli, kodun hansı mərhələdə çıxdığını və barabanın hərəkət edib-etmədiyini qeyd edin. DənizServis ilə diaqnostika və mümkün təmir şərtlərini dəqiqləşdirin; uzaqdan yalnız LE yazısına əsasən konkret detal və qiymət demək düzgün deyil." },
+    ],
+    note: "Kod izahı LG-nin ön yükləməli paltaryuyan məlumatına əsaslanır. Öz modelinizin təlimatı əsasdır. Foto illüstrativ LG məhsul fotosudur; LE nasazlığı və ya DənizServis-in gördüyü iş göstərilmir.",
+    sources: [
+      { label: "LG: ön yükləməli paltaryuyanda LE xəbərdarlığı", url: "https://www.lg.com/my/support/product-support/troubleshoot/help-library/cs-CT20180037-20153079444659/" },
+      { label: "LG: ön yükləməli paltaryuyan xəta kodları", url: "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20155069413456" },
+    ],
+  },
+  {
+    slug: "lg-paltaryuyan-oe-kodu", category: "Xəta kodları", appliance: "Paltaryuyan",
+    title: "LG paltaryuyan OE kodu: su boşalmırsa nə etməli?",
+    excerpt: "Barabanda su qalıb və ekranda OE görünür? Boşaltma filtri, şlanq və evin kanalizasiya çıxışı arasındakı fərqi təhlükəsiz şəkildə anlayın.",
+    intro: "LG paltaryuyanda OE kodu yuma suyunun boşalmadığını bildirir. Mümkün səbəblər filtrin tutulması, çıxış şlanqının əzilməsi, donma və evin drenajında tıxanmadır. Bu xəbərdarlıq avtomatik olaraq nasosun xarab olduğu mənasına gəlmir.",
+    image: "/images/blog-lg-washer-oe.webp", alt: "LG F1402FDS paltaryuyanın ekranı və aşağı filtr qapağı",
+    imageCredit: { author: "Toteemipaalu", sourceUrl: "https://commons.wikimedia.org/wiki/File:LG_F1402FDS_20170521.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    sections: [
+      { id: "oe-menasi", title: "OE kodu hansı mərhələ ilə bağlıdır?", text: "Maşın yuma və ya yaxalamadan sonra suyu çıxara bilmədikdə sıxmaya keçməyə də bilər. Suyun qalmasını və sıxmanın başlamamasını iki ayrı nasazlıq kimi qəbul etməyin. Ekrandakı işarənin O hərfi ilə OE olduğunu fotoda dəqiqləşdirin.", codes: [
+        { code: "OE", meaning: "Yuma suyu cihazdan lazımi şəkildə boşalmır.", action: "Qapını və filtr qapağını açmağa tələsməyin; əvvəl cihazı söndürün və suyun isti olub-olmadığını nəzərə alın." },
+      ] },
+      { id: "oe-su-yolu", title: "Boşaltma yolunu üç hissədə düşünün", text: "Drenaj yalnız nasosdan ibarət deyil. Modeldə istifadəçi üçün nəzərdə tutulmuş filtr, çölə gedən şlanq və evin su çıxışı eyni yolun hissələridir. Əlçatan şlanqda görünən bükülməyə baxmaq olar; ağır maşını təkbaşına çəkib birləşmələri ayırmayın.", points: ["Filtr: xırda əşyalar və lif yığıntısı axına mane ola bilər.", "Şlanq: görünən hissədə əzilmə və bükülmə olub-olmadığına baxın.", "Ev drenajı: başqa su çıxışlarında da ləngimə varsa bunu servisə bildirin."] },
+      { id: "oe-filtr", title: "Filtr qapağını birdən açmaq niyə risklidir?", text: "İçəridəki su isti və gözləniləndən çox ola bilər. Cihazı elektrikdən ayırın, suyun soyumasını gözləyin. Yalnız model təlimatında təsvir olunan istifadəçi filtrinə qulluq edin; təlimatda qalıq suyu boşaltma qaydasını əvvəlcə oxuyun. Dayaz qab və dəsmal hazırlamaq suyu təhlükəsiz idarə etmək üçün vacibdir. Əmin deyilsinizsə qapağı açmayın." },
+      { id: "oe-diaqnostika", title: "Təmizləmədən sonra OE qayıdırsa", text: "Filtri təlimata uyğun yerinə oturtmadan cihazı işlətməyin. Xəta təkrarlanırsa və ya su sızırsa, sınaqları davam etdirməyin. Səs gəlməsi nasosun bütün şəraitdə sağlam olduğunu sübut etmir. Model, qalan su və görülən addımlar haqqında məlumatla diaqnostika istəyin; nasos və elektrik hissələrini ustaya həvalə edin." },
+    ],
+    note: "Su və elektrik riski olan vəziyyətdə özünüz müdaxilə etməyin. Şəkildəki F1402FDS illüstrativ nümunədir, OE nasazlığını göstərmir; filtrin yeri və açılma qaydası sizin modeldə fərqlənə bilər.",
+    sources: [
+      { label: "LG: OE boşaltma xəbərdarlığı və təhlükəsizlik qeydi", url: "https://www.lg.com/us/support/help-library/lg-front-load-washeroe-error--20155610147406" },
+      { label: "LG: ön yükləməli paltaryuyan xəta kodları", url: "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20155069413456" },
+    ],
+  },
+  {
+    slug: "lg-paltaryuyan-ue-kodu", category: "Xəta kodları", appliance: "Paltaryuyan",
+    title: "LG paltaryuyan UE kodu: sıxmada yük balansını necə anlamaq olar?",
+    excerpt: "LG sıxmanı uzadır, dayanır və UE göstərir? Tək ağır əşya, az və ya çox yük, qeyri-bərabər yerləşmə üçün düzgün növbəti addımlar.",
+    intro: "UE, LG paltaryuyanda sıxma zamanı yükün balanslaşdırılmadığını bildirir. Bir ağır xalat, dolaşmış yataq dəsti, həddən artıq az və ya çox camaşır buna səbəb ola bilər. Maşının düz yerləşməməsi də nəzərə alınır. UE yazısı amortizatorun mütləq dəyişdirilməli olduğunu göstərmir.",
+    image: "/images/blog-lg-washer-ue.webp", alt: "Qapısı açıq LG Direct Drive paltaryuyan və boş barabanı",
+    imageCredit: { author: "Gb.select", sourceUrl: "https://commons.wikimedia.org/wiki/File:Front_loader_Washing_machine.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    sections: [
+      { id: "ue-menasi", title: "Maşın niyə təkrar-təkrar sıxmağa çalışır?", text: "Baraban yüksək sürətə keçməzdən əvvəl yükü tarazlamağa çalışır. Alınmadıqda vaxt uzana və sıxma dayana bilər. Bəzi üst yükləməli LG modellərində uE/UE və ya Ub yazılışı işlədilir; kiçik və böyük hərfə aid davranışı bütün ön yükləməli modellərə şamil etməyin.", codes: [
+        { code: "UE", meaning: "Sıxma üçün yükün balansı təmin olunmayıb.", action: "Proqramı dayandırın, baraban tam dayandıqdan və qapı təhlükəsiz açıldıqdan sonra camaşırı bərabər yerləşdirin." },
+      ] },
+      { id: "ue-camasir", title: "Yalnız yükü artırmaq həll deyil", text: "Tək bir ağır əşya barabanın bir tərəfində toplana bilər. Çox az yükdə oxşar bir-iki geyim kömək edə bilər, artıq dolu maşında isə camaşırı azaltmaq lazımdır. İri əşyalar üçün parçanın qulluq etiketini, proqramı və modelin tutum limitini birlikdə nəzərə alın.", points: ["Dolaşmış yataq dəstini bərabər paylayın.", "Barabanı həddindən artıq doldurmayın.", "Əlavə camaşır qərarını yalnız yük az olduqda və tutum icazə verdikdə verin."] },
+      { id: "ue-qurasdirma", title: "Yük düzgündür, amma maşın silkələnir?", text: "Döşəmə və cihazın sabit yerləşməsi də yoxlanmalıdır. İşləyən maşını əllə saxlamayın, altına kağız və təsadüfi dayaqlar qoymayın. Güclü yerdəyişmə varsa proqramı dayandırın. Ayaqların sazlanması və yeni quraşdırmanın yoxlanmasını təlimata uyğun peşəkar şəkildə həll edin." },
+      { id: "ue-tekrarlanir", title: "Hansı təkrarlanma servis üçün vacibdir?", text: "Uyğun proqram və normal, bərabər yükdə UE yenə görünürsə, bunu qeyd edin. Xəta yalnız yorğanda olur, yoxsa gündəlik yüklərdə də təkrarlanır? Maşın yenicə köçürülüb? Bu fərqlər ilkin danışığı aydınlaşdırır. DənizServis ilə yoxlama şərtlərini razılaşdırın; sensor, asqı və digər hissələrin vəziyyəti baxışla müəyyən edilir." },
+    ],
+    note: "uE/UE/Ub yazılışları və sıxma davranışı model ailəsinə görə dəyişə bilər. Foto illüstrativ LG paltaryuyan nümunəsidir; UE nasazlığını və ya təmir nəticəsini göstərmir.",
+    sources: [
+      { label: "LG: UE balans xəbərdarlığı və yükün yerləşdirilməsi", url: "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008362-1401017446216/" },
+      { label: "LG: üst yükləməli modellərdə uE, UE və Ub fərqi", url: "https://www.lg.com/us/support/help-library/lg-washer-what-is-a-top-load-washing-machine-ue-ub-error-code-CT10000010-1394563702295" },
+    ],
+  },
+  {
+    slug: "lg-dfb325-dfb425-qabyuyan-xeta-kodlari", category: "Xəta kodları", appliance: "Qabyuyan",
+    title: "LG DFB325/DFB425 qabyuyan xəta kodları: IE, OE, bE və LE",
+    excerpt: "LG qabyuyanda kod suya, köpüyə, yoxsa motora aiddir? DFB325/DFB425 təlimatındakı xəbərdarlıqları və CL kilidini bir-birindən ayırın.",
+    intro: "Bu LG qabyuyan kod bələdçisi DFB325** və DFB425** üçün MFL71939202 təlimatına əsaslanır. IE su girişini, OE boşaltmanı bildirir; bE, LE və NE isə fərqli yoxlama istiqamətləridir. Başqa LG seriyası üçün eyni siyahını avtomatik tətbiq etməyin.",
+    image: "/images/blog-lg-dfb325-dfb425-codes.webp", alt: "İşıqlı mətbəxdə paslanmayan polad qabyuyan olan illüstrativ foto", imageKind: "editorial",
+    imageCredit: { author: "Lisa Anna", sourceUrl: "https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-a-stainless-steel-dishwasher-JgevQFnb35E", license: "Unsplash License", licenseUrl: "https://unsplash.com/license" },
+    sections: [
+      { id: "dfb-su", title: "IE və OE: su gəlmir, yoxsa çıxmır?", text: "Model kodunu əlçatan etiket və ya sənəddən yoxlayın. Uzaqdan çəkilmiş aydın ekran fotosu ilk hərfi səhv oxumaq riskini azaldır. Bu iki kod üçün eyni hissənin dəyişdirilməsini istəmək düzgün deyil.", codes: [
+        { code: "IE", meaning: "Qabyuyanın su ilə təmin olunmasında problem var.", action: "Evdə suyun və əlçatan kranın vəziyyətinə baxın; giriş birləşmələrini sökməyin." },
+        { code: "OE", meaning: "Çirkli suyun boşaldılması ilə bağlı problem var.", action: "Cihaz soyuduqdan və elektrikdən ayrıldıqdan sonra yalnız təlimatdakı istifadəçi filtrinə qulluq edin." },
+      ] },
+      { id: "dfb-kopuk-motor", title: "bE, LE və NE eyni nasazlıq deyil", text: "Əl ilə qab yuma mayesi qabyuyan üçün uyğun deyil. Köpük kodunu motor kodu ilə qarışdırmayın; korpusu açmaq və hissə sifariş etmək ilkin istifadəçi addımı deyil.", codes: [
+        { code: "bE", meaning: "Uyğun olmayan yuyucu vasitədən artıq köpük və ya cihazın səviyyə problemi mümkündür.", action: "Əl qab yuma mayesi əlavə etməyin. İstifadə etdiyiniz vasitəni və görünən köpüyü qeyd edin; səviyyəni ustaya yoxlatdırın." },
+        { code: "LE", meaning: "Motorla bağlı xəbərdarlıqdır.", action: "Təkrarlanırsa servis yoxlaması istəyin; bunu paltaryuyanın LE məsləhəti ilə həll etməyə çalışmayın." },
+        { code: "NE", meaning: "Vario motoru ilə bağlı xəbərdarlıqdır.", action: "Tam kodu və modeli bildirin; daxili mexanizmə müdaxilə etməyin." },
+      ] },
+      { id: "dfb-tehlukesizlik", title: "Sızma və temperatur xəbərdarlıqları", text: "Sızma, yanıq qoxusu və ya elektrik qoruyucusunun açılması varsa sınaqları dayandırın. Yaş prizə toxunmayın; əlçatan su kranını təhlükəsizdirsə bağlayın. Kodu söndürməklə səbəb aradan qalxmış sayılmır.", codes: [
+        { code: "AE", meaning: "Su sızması xəbərdarlığıdır.", action: "Yeni proqram başlatmayın; sızmanın səbəbini texniki yoxlama ilə müəyyənləşdirin." },
+        { code: "FE", meaning: "Cihaza artıq su daxil olması xəbərdarlığıdır.", action: "İstifadəni dayandırın və modelə uyğun servis yoxlaması istəyin." },
+        { code: "HE", meaning: "Qızdırıcı dövrəsində problem bildirilir.", action: "Qızdırıcını özünüz ölçməyin və dəyişməyin; yoxlamanı ustaya həvalə edin." },
+        { code: "tE", meaning: "Temperatur sensoru ilə bağlı xəbərdarlıqdır.", action: "Sensor və elektrik hissələrinin yoxlanması texniki işdir; tam kodu servisə bildirin." },
+      ] },
+      { id: "dfb-cl", title: "CL görünürsə, bu mütləq xəta deyil", text: "Bu seriyanın təlimatında CL idarəetmə kilidini göstərir. Kilidi söndürmə düymələrini öz modelinizin paneli və təlimatı ilə tutuşdurun; bütün LG qabyuyanlar üçün vahid düymə kombinasiyası yoxdur. DənizServis-ə model və kodla müraciət edərək diaqnostika və mümkün təmir şərtlərini dəqiqləşdirə bilərsiniz.", codes: [
+        { code: "CL", meaning: "İdarəetmə kilidi aktivdir; ayrıca nasazlıq kodu deyil.", action: "Kilidi açmaq üçün konkret modelin istifadəçi təlimatındakı qaydanı izləyin." },
+      ] },
+    ],
+    note: "İstinad: MFL71939202, Rev.02_051723, səhifə 49–50. Foto ümumi mətbəx illüstrasiyasıdır, LG DFB325/DFB425-in dəqiq məhsul fotosu deyil. Kodlar diaqnostikanı əvəz etmir.",
+    sources: [
+      { label: "LG DFB325/DFB425: rəsmi təlimat, səhifə 49–50", url: "https://gscs-b2c.lge.com/open/downloadFile?fileId=EMfMMSWhwyIOzto2jCJdQ#page=49" },
+      { label: "LG: qabyuyanda köpük, motor və kilid göstəriciləri", url: "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes-CT10000009-20154823515108" },
+    ],
+  },
   {
     slug: "beko-bdfn26430x-qabyuyan-xeta-kodlari", category: "Xəta kodları", appliance: "Qabyuyan",
     title: "Beko BDFN26430X: E:01 və E:02 eyni problem deyil",

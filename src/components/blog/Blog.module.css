@@ -64,6 +64,8 @@
 .articleBody { min-width: 0; }
 .articleVisual { height: 350px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, #dae8ed, #eff5f7); border: 1px solid #dce7ed; border-radius: 25px; }
 .articleVisual > img { object-fit: contain; padding: 20px 30px; mix-blend-mode: multiply; }
+.imageCredit { margin: 12px 0 0; color: #53667b; font-size: 11px; line-height: 1.8; overflow-wrap: anywhere; }
+.imageCredit a { text-decoration: underline; text-underline-offset: 3px; }
 .articleIntro { font-size: 18px; line-height: 1.9; color: #344d64; margin: 32px 0 22px; }
 .articleSection { scroll-margin-top: 115px; padding: 25px 0 10px; border-top: 1px solid #e2eaf0; margin-top: 25px; }
 .sectionNumber { display: block; color: #327d8d; font-size: 11px; letter-spacing: .08em; font-weight: 800; margin-bottom: 10px; }

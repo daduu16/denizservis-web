@@ -19,6 +19,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
       <div className={styles.articleLayout}>
         <article className={styles.articleBody}>
           <div className={`${styles.articleVisual} ${post.imageKind === "editorial" ? styles.editorialVisual : ""}`}><LocalizedImage src={post.image} alt={post.alt} fill sizes="(min-width: 1024px) 800px, 92vw" priority /></div>
+          {post.imageCredit && <p className={styles.imageCredit}><T>Foto:</T> <a href={post.imageCredit.sourceUrl} target="_blank" rel="noopener noreferrer">{post.imageCredit.author}</a><span aria-hidden="true"> · </span><a href={post.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{post.imageCredit.license}</a><span> · <T>Ölçüsü uyğunlaşdırılıb, WebP formatına çevrilib.</T></span></p>}
           <p className={styles.articleIntro}><T>{post.intro}</T></p>
           <details className={styles.mobileContents}><summary><T>Bu məqalədə</T></summary><ol>{post.sections.map(section => <li key={section.id}><a href={`#${section.id}`}><T>{section.title}</T></a></li>)}</ol></details>
           {post.sections.map((section, index) => <section id={section.id} key={section.id} className={styles.articleSection}>
