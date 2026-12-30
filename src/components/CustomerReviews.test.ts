@@ -67,4 +67,19 @@ describe("owner-supplied customer reviews", () => {
     expect(html.match(/<button /g)).toHaveLength(2);
     expect(html).toMatch(/class="[^"]*srOnly[^"]*" role="status"/);
   });
+
+  it("uses shared brand colors and supports mouse drag without overriding native touch", () => {
+    const css = readFileSync("src/components/CustomerReviews.module.css", "utf8");
+    expect(css).toMatch(/\.eyebrow[^}]*color: var\(--accent-dark\)/);
+    expect(css).toMatch(/\.quote[^}]*color: var\(--accent\)/);
+    expect(css).toContain(".card:hover { border-color: var(--accent); }");
+    expect(css).not.toMatch(/#c8563c|#edc5ba|#f1bbaa|touch-action: none/);
+    expect(css).toContain("cursor: grab");
+    expect(css).toContain('scroll-snap-type: none');
+    const source = readFileSync("src/components/CustomerReviewCarousel.tsx", "utf8");
+    expect(source).toContain('event.pointerType !== "mouse"');
+    for (const handler of ["onPointerDown", "onPointerMove", "onPointerUp", "onPointerCancel", "onLostPointerCapture"]) expect(source).toContain(handler);
+    expect(source).toContain("list.setPointerCapture(event.pointerId)");
+    expect(source).toContain("list.releasePointerCapture(event.pointerId)");
+  });
 });

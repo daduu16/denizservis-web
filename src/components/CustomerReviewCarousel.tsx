@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { T, useLanguage } from "./LanguageProvider";
 import styles from "./CustomerReviews.module.css";
 
 export function CustomerReviewCarousel({ children, total }: { children: ReactNode; total: number }) {
   const track = useRef<HTMLUListElement>(null);
+  const drag = useRef<{ pointerId: number; startX: number; scrollLeft: number; moved: boolean } | null>(null);
   const { t } = useLanguage();
   const [position, setPosition] = useState({ first: 1, last: 1, previous: false, next: total > 1 });
 
@@ -40,8 +41,44 @@ export function CustomerReviewCarousel({ children, total }: { children: ReactNod
     list.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
+  const startDrag = (event: PointerEvent<HTMLUListElement>) => {
+    // Touch keeps its native horizontal swipe and vertical page scrolling.
+    if (event.pointerType !== "mouse" || event.button !== 0 || !event.isPrimary) return;
+    if ((event.target as Element).closest("a, button, input, textarea, select")) return;
+    const list = event.currentTarget;
+    event.preventDefault();
+    drag.current = { pointerId: event.pointerId, startX: event.clientX, scrollLeft: list.scrollLeft, moved: false };
+    list.setPointerCapture(event.pointerId);
+  };
+
+  const updateDrag = (event: PointerEvent<HTMLUListElement>) => {
+    const active = drag.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    const distance = event.clientX - active.startX;
+    if (!active.moved && Math.abs(distance) < 5) return;
+    active.moved = true;
+    event.currentTarget.dataset.dragging = "true";
+    event.currentTarget.scrollLeft = active.scrollLeft - distance;
+    event.preventDefault();
+  };
+
+  const finishDrag = (event: PointerEvent<HTMLUListElement>) => {
+    const active = drag.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    const list = event.currentTarget;
+    drag.current = null;
+    const card = list.firstElementChild as HTMLElement | null;
+    const step = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : 1;
+    const left = Math.min(list.scrollWidth - list.clientWidth, Math.max(0, Math.round(list.scrollLeft / step) * step));
+    delete list.dataset.dragging;
+    if (list.hasPointerCapture(event.pointerId)) list.releasePointerCapture(event.pointerId);
+    if (active.moved) list.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+
   return <div className={styles.carousel} role="group" aria-roledescription={t("Rəy karuseli")} aria-label={t("Müştəri rəyləri")}>
-    <ul ref={track} className={styles.track} tabIndex={0} aria-label={t("Rəylər arasında sola-sağa keçin")} onKeyDown={event => {
+    <ul ref={track} className={styles.track} tabIndex={0} aria-label={t("Rəylər arasında sola-sağa keçin")}
+      onPointerDown={startDrag} onPointerMove={updateDrag} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={finishDrag}
+      onKeyDown={event => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event.key === "ArrowLeft" ? -1 : 1); }
       if (event.key === "Home" || event.key === "End") {
         event.preventDefault();
