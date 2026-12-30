@@ -1,5 +1,6 @@
 import { Benefits } from "@/components/Benefits";
 import { BrandMarquee } from "@/components/BrandMarquee";
+import { CustomerReviews } from "@/components/CustomerReviews";
 import { FAQ } from "@/components/FAQ";
 import { Hero } from "@/components/Hero";
 import { HomeShowcase } from "@/components/HomeShowcase";
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Works />
       <BrandMarquee />
       <Benefits />
+      <CustomerReviews />
       <FAQ showConsultation />
     </>
   );

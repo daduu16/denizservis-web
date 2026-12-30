@@ -1,0 +1,24 @@
+.section { padding-block: 56px; background: linear-gradient(180deg, #fff, #f3f9fa); color: #10284b; scroll-margin-top: 100px; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-bottom: 28px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #257783; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.heading h2 { margin: 0; font-size: clamp(30px, 4vw, 43px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; }
+.heading p { margin: 14px 0 0; color: #53677d; font-size: 14px; line-height: 1.8; }
+.share { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; padding: 11px 17px; border: 1px solid #c7e0e3; border-radius: 999px; color: #1f6572; background: #fff; font-size: 13px; font-weight: 700; transition: background 180ms ease, border-color 180ms ease; }
+.share:hover { background: #edf7f7; border-color: #75afb6; }
+.share:focus-visible { outline: 3px solid #257783; outline-offset: 4px; }
+.share svg { flex-shrink: 0; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.card { min-width: 0; border: 1px solid #d7e5eb; border-radius: 22px; background: #fff; padding: 25px; box-shadow: 0 8px 32px #10284b05; }
+.card figure { display: flex; flex-direction: column; height: 100%; margin: 0; }
+.quote { flex-shrink: 0; color: #2b8490; margin-bottom: 20px; }
+.card blockquote { margin: 0 0 26px; }
+.card blockquote p { margin: 0; font-size: 16px; line-height: 1.9; color: #304d65; overflow-wrap: anywhere; }
+.card figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 21px; border-top: 1px solid #edf1f4; }
+.avatar { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #10284b; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+.card:nth-child(even) .avatar { background: #e5f4f2; color: #1d6e69; }
+.author { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.author cite { color: #10284b; font-size: 14px; font-weight: 800; font-style: normal; overflow-wrap: anywhere; }
+.author > span { font-size: 11px; color: #607287; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); } .card { padding: 30px; } }
+@media (min-width: 1000px) { .section { padding-block: 80px; } .heading { margin-bottom: 35px; } .card { padding: 34px; } .card blockquote p { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .share { transition: none; } }

@@ -58,7 +58,7 @@ describe("site languages", () => {
   });
 
   it("has translations for every explicitly marked static text and form placeholder", () => {
-    const files = ["Footer", "Hero", "HomeShowcase", "Benefits", "FAQ", "BrandMarquee", "ServiceHero", "Works", "ContactActions", "WhatsAppButton", "DishwasherServicePage", "WashingMachineServicePage", "BookingForm", "DeviceTypeSelect", "YouTubePlaylistGrid", "Analytics", "AnalyticsPreferences"].map((name) => `src/components/${name}.tsx`)
+    const files = ["Footer", "Hero", "HomeShowcase", "Benefits", "CustomerReviews", "FAQ", "BrandMarquee", "ServiceHero", "Works", "ContactActions", "WhatsAppButton", "DishwasherServicePage", "WashingMachineServicePage", "BookingForm", "DeviceTypeSelect", "YouTubePlaylistGrid", "Analytics", "AnalyticsPreferences"].map((name) => `src/components/${name}.tsx`)
       .concat(["elaqe/page", "haqqimizda/page", "mexfilik/page", "not-found", "layout"].map((name) => `src/app/${name}.tsx`));
     for (const file of files) {
       const source = ts.createSourceFile(file, readFileSync(resolve(file), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
