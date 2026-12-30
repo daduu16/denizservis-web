@@ -1,5 +1,6 @@
 import { ArrowUpRight, MessageSquareQuote, Quote } from "lucide-react";
 import { T } from "./LanguageProvider";
+import { CustomerReviewCarousel } from "./CustomerReviewCarousel";
 import { customerReviews } from "@/data/customer-reviews";
 import { siteConfig, whatsappHref } from "@/config/site";
 import styles from "./CustomerReviews.module.css";
@@ -17,10 +18,10 @@ export function CustomerReviews() {
         </div>
         <a className={styles.share} href={whatsappHref(siteConfig.whatsapp) ?? "/elaqe"} target="_blank" rel="noopener noreferrer"><T>Rəyinizi paylaşın</T><ArrowUpRight size={18} aria-hidden="true" /></a>
       </div>
-      <ul className={styles.grid}>
+      <CustomerReviewCarousel total={customerReviews.length}>
         {customerReviews.map(review => <li className={styles.card} key={review.id} data-review-id={review.id}>
           <figure>
-            <Quote className={styles.quote} size={30} aria-hidden="true" />
+            <Quote className={styles.quote} size={34} aria-hidden="true" />
             <blockquote><p><T>{review.text}</T></p></blockquote>
             <figcaption>
               <span className={styles.avatar} aria-hidden="true">{review.initials}</span>
@@ -28,7 +29,7 @@ export function CustomerReviews() {
             </figcaption>
           </figure>
         </li>)}
-      </ul>
+      </CustomerReviewCarousel>
     </div>
   </section>;
 }

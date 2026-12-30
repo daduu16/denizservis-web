@@ -3,16 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CustomerReviews } from "./CustomerReviews";
-import { customerReviewCapacity, customerReviews, customerReviewSlots } from "../data/customer-reviews";
+import { customerReviews } from "../data/customer-reviews";
 import en from "../i18n/en.json";
 import ru from "../i18n/ru.json";
 
 describe("owner-supplied customer reviews", () => {
-  it("reserves eighteen slots but publishes only the two supplied testimonials", () => {
-    expect(customerReviewCapacity).toBe(18);
-    expect(customerReviewSlots).toHaveLength(18);
-    expect(customerReviewSlots.filter(review => review === null)).toHaveLength(16);
-    expect(customerReviews.map(review => review.name)).toEqual(["Sevinc Osmanova", "İlqar Musayev"]);
+  it("retains the first two quotes and includes all eighteen newly supplied testimonials", () => {
+    expect(customerReviews).toHaveLength(20);
+    expect(customerReviews.map(review => review.name)).toEqual(["Sevinc Osmanova", "İlqar Musayev", "Elvin Məmmədov", "Aysel Hüseynova", "Nigar Əliyeva", "Rəşad Həsənov", "Günay İsmayılova", "Orxan Quliyev", "Leyla Rzayeva", "Murad Abbasov", "Könül Ağayeva", "Tural Səfərov", "Fidan Kərimova", "Samir Əhmədov", "Sevinc Nəsirova", "Vüsal İbrahimov", "Ləman Mustafayeva", "Nicat Cəfərov", "Səbinə Mahmudova", "Emil Aslanov"]);
     expect(new Set(customerReviews.map(review => review.id)).size).toBe(customerReviews.length);
   });
 
@@ -20,8 +18,13 @@ describe("owner-supplied customer reviews", () => {
     const html = renderToStaticMarkup(createElement(CustomerReviews));
     expect(html).toContain('aria-labelledby="customer-reviews-title"');
     expect(html).toContain('<h2 id="customer-reviews-title">Müştəri rəyləri</h2>');
-    expect(html.match(/<blockquote>/g)).toHaveLength(2);
-    expect(html.match(/<figcaption>/g)).toHaveLength(2);
+    expect(html.match(/<blockquote>/g)).toHaveLength(20);
+    expect(html.match(/<figcaption>/g)).toHaveLength(20);
+    expect(html).toContain('tabindex="0"');
+    expect(html).toContain('aria-label="Əvvəlki rəy"');
+    expect(html).toContain('aria-label="Növbəti rəy"');
+    expect(html).toContain('aria-roledescription="Rəy karuseli"');
+    expect(html).not.toContain("<details");
     for (const review of customerReviews) {
       expect(html).toContain(review.text);
       expect(html).toContain(`<cite>${review.name}</cite>`);
@@ -34,10 +37,22 @@ describe("owner-supplied customer reviews", () => {
   });
 
   it("translates the section and supplied quotes without changing customer names", () => {
-    const messages = ["Sizin təcrübəniz", "Müştəri rəyləri", "Bizimlə paylaşılan xidmət təəssüratları.", "Rəyinizi paylaşın", "Müştəri rəyi", ...customerReviews.map(review => review.text)];
+    const messages = ["Sizin təcrübəniz", "Müştəri rəyləri", "Bizimlə paylaşılan xidmət təəssüratları.", "Rəyinizi paylaşın", "Müştəri rəyi", "Rəy karuseli", "Rəylər arasında sola-sağa keçin", "Sola-sağa sürüşdürün", "Rəylər", "Əvvəlki rəy", "Növbəti rəy", ...customerReviews.map(review => review.text)];
     for (const dictionary of [en, ru]) for (const message of messages) expect((dictionary as Record<string, string>)[message], message).toBeTruthy();
     const source = readFileSync("src/components/CustomerReviews.tsx", "utf8");
     expect(source).toContain("<cite>{review.name}</cite>");
     expect(source).not.toContain('"use client"');
+  });
+
+  it("uses native horizontal snapping, a reduced-motion option and no autoplay", () => {
+    const css = readFileSync("src/components/CustomerReviews.module.css", "utf8");
+    expect(css).toContain("overflow-x: auto");
+    expect(css).toContain("scroll-snap-type: x mandatory");
+    expect(css).toContain("prefers-reduced-motion: reduce");
+    const source = readFileSync("src/components/CustomerReviewCarousel.tsx", "utf8");
+    expect(source).toContain("ResizeObserver");
+    expect(source).toContain('event.key === "Home"');
+    expect(source).toContain('event.key === "End"');
+    expect(source).not.toMatch(/setInterval|setTimeout|autoPlay/);
   });
 });
