@@ -1,0 +1,47 @@
+{
+  "researchedAt": "2026-12-30",
+  "purpose": "Four distinct, internet-sourced illustrative covers for LG error-code guides. These are not evidence of repairs or of manufacturer endorsement.",
+  "processing": "Auto-orientation, resize inside 1600×1200 without enlargement, WebP quality 84. No compositing, synthetic error displays or content edits. Original downloads remain in ignored local qa/dec30-lg/.",
+  "attribution": "Author, source and licence links appear below each article cover. CC BY-SA applies to that photograph and its resized derivatives, not to the article text or site code.",
+  "covers": [
+    {
+      "asset": "public/images/blog-lg-washer-le.webp",
+      "originalTitle": "LG 드럼세탁기와 식기세척기, 영국서 물사용 효율 최우수 제품 수상.jpg",
+      "author": "LGEPR / LG Electronics",
+      "source": "https://www.flickr.com/photos/lge/6474402879/",
+      "commonsFile": "LG 드럼세탁기와 식기세척기, 영국서 물사용 효율 최우수 제품 수상.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "visualVerification": "The current Commons original is a standalone LG front-loading washer despite mentioning dishwashers in its file title. Used only for the washer LE article. No LE fault is pictured."
+    },
+    {
+      "asset": "public/images/blog-lg-washer-oe.webp",
+      "originalTitle": "LG F1402FDS 20170521.jpg",
+      "author": "Toteemipaalu",
+      "source": "https://commons.wikimedia.org/wiki/File:LG_F1402FDS_20170521.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "visualVerification": "Real LG F1402FDS washer with lower filter cover visible. The display is not showing an OE fault. The image derivative retains CC BY-SA 4.0."
+    },
+    {
+      "asset": "public/images/blog-lg-washer-ue.webp",
+      "originalTitle": "12kg 용량 ‘트롬 세탁기 씽큐’ 출시 - 50395933456.jpg",
+      "author": "LGEPR / LG Electronics",
+      "source": "https://www.flickr.com/photos/lge/50395933456/",
+      "commonsFile": "12kg 용량 ‘트롬 세탁기 씽큐’ 출시 - 50395933456.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "visualVerification": "LG washer and dryer presentation photograph with laundry and models. No fault, repair or DənizServis endorsement is implied."
+    },
+    {
+      "asset": "public/images/blog-lg-dfb325-dfb425-codes.webp",
+      "originalTitle": "A kitchen with white cabinets and a stainless steel dishwasher",
+      "author": "Lisa Anna",
+      "source": "https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-a-stainless-steel-dishwasher-JgevQFnb35E",
+      "download": "https://images.unsplash.com/photo-1721742608799-4bddb1d4b331?auto=format&fit=max&w=1600&q=85",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "visualVerification": "Illustrative kitchen photograph with a stainless steel dishwasher. It is not represented as an LG DFB325/DFB425 product photograph. Free photo, not Unsplash+."
+    }
+  ]
+}

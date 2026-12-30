@@ -10,20 +10,54 @@ import { BLOG_PAGE_SIZE } from "../../lib/blog-pagination";
 import { indexableDeployment } from "../../config/seo";
 import { generateStaticParams, generateMetadata } from "../../app/blog/[slug]/page";
 import { metadata } from "../../app/blog/page";
+import { ServiceReading } from "../ServiceReading";
 import en from "../../i18n/blog.en.json";
 import ru from "../../i18n/blog.ru.json";
 
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("404"); }, usePathname: () => "/blog" }));
 
 describe("responsive editorial blog", () => {
+  it("adds four distinct LG guides with safe appliance-specific codes and licensed local photographs", () => {
+    const guides = [
+      { slug: "lg-paltaryuyan-le-kodu", appliance: "Paltaryuyan", codes: ["LE"] },
+      { slug: "lg-paltaryuyan-oe-kodu", appliance: "Paltaryuyan", codes: ["OE"] },
+      { slug: "lg-paltaryuyan-ue-kodu", appliance: "Paltaryuyan", codes: ["UE"] },
+      { slug: "lg-dfb325-dfb425-qabyuyan-xeta-kodlari", appliance: "Qabyuyan", codes: ["IE", "OE", "bE", "LE", "NE", "AE", "FE", "HE", "tE", "CL"] },
+    ];
+    expect(blogPosts.slice(0, 4).map(post => post.slug)).toEqual(guides.map(guide => guide.slug));
+    const credits = JSON.parse(readFileSync("docs/assets/lg-code-photos-2026-12-30.json", "utf8"));
+    expect(new Set(guides.map(guide => blogPost(guide.slug)!.image)).size).toBe(4);
+    for (const guide of guides) {
+      const post = blogPost(guide.slug)!;
+      expect(post.appliance).toBe(guide.appliance);
+      expect(post.category).toBe("Xəta kodları");
+      expect(post.sections).toHaveLength(4);
+      expect(post.sections.flatMap(section => section.codes ?? []).map(item => item.code)).toEqual(guide.codes);
+      expect(post.sources!.every(source => /^(?:www\.)?lg\.com$|^gscs-b2c\.lge\.com$/.test(new URL(source.url).hostname))).toBe(true);
+      expect(blogPosts.filter(other => other.image === post.image)).toHaveLength(1);
+      expect(credits.covers.some((cover: { asset: string; licenseUrl: string }) => cover.asset === `public${post.image}` && cover.licenseUrl === post.imageCredit!.licenseUrl)).toBe(true);
+      const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
+      expect(html).toContain(`href="${post.imageCredit!.sourceUrl}"`);
+      expect(html).toContain(`href="${post.imageCredit!.licenseUrl}"`);
+      expect(html).toContain(post.imageCredit!.author);
+      expect(html).toContain("WebP formatına çevrilib.");
+      expect(html).toContain(`href="/xidmetler/${guide.appliance === "Qabyuyan" ? "qabyuyan" : "paltaryuyan"}-temiri"`);
+    }
+    const dishwasher = blogPost(guides[3].slug)!;
+    expect(dishwasher.note).toContain("MFL71939202");
+    expect(dishwasher.sections.flatMap(section => section.codes ?? []).find(item => item.code === "CL")!.meaning).toContain("nasazlıq kodu deyil");
+    expect(dishwasher.note).toContain("dəqiq məhsul fotosu deyil");
+    expect(blogPost("lg-qabyuyan-xeta-kodlari")).toBeDefined();
+  });
+
   it("adds three model-specific dishwasher guides without reusing old covers or generic code mappings", () => {
     const guides = [
       { slug: "beko-bdfn26430x-qabyuyan-xeta-kodlari", model: "BDFN26430X", host: "beko.com", codes: ["E:01", "E:02"] },
       { slug: "electrolux-ees47310l-qabyuyan-xeta-kodlari", model: "EES47310L", host: "electrolux-medialibrary.com", codes: ["i10 / i11", "i20", "i30", "i61 / i69"] },
       { slug: "siemens-sn23hi60ce-qabyuyan-xeta-kodlari", model: "SN23HI60CE", host: "bsh-group.com", codes: ["E:32-00", "E:61-03", "E:61-02", "E:92-40", "E:30-00", "E:31-00"] },
     ];
-    expect(blogPosts.slice(0, 3).map(post => post.slug)).toEqual(guides.map(guide => guide.slug));
-    expect(new Set(blogPosts.slice(0, 3).map(post => post.image)).size).toBe(3);
+    expect(blogPosts.filter(post => guides.some(guide => guide.slug === post.slug)).map(post => post.slug)).toEqual(guides.map(guide => guide.slug));
+    expect(new Set(guides.map(guide => blogPost(guide.slug)!.image)).size).toBe(3);
     for (const guide of guides) {
       const post = blogPost(guide.slug)!;
       expect(post.appliance).toBe("Qabyuyan");
@@ -132,7 +166,8 @@ describe("responsive editorial blog", () => {
       "/images/blog-dishwasher-white-residue.webp",
       "/images/blog-dishwasher-leak.webp",
     ]);
-    const queue = blogPosts.slice(0, BLOG_PAGE_SIZE);
+    const serviceHtml = renderToStaticMarkup(createElement(ServiceReading, { appliance: "Qabyuyan" }));
+    const queue = blogPosts.filter((post, index) => index < BLOG_PAGE_SIZE || serviceHtml.includes(`href="${blogPath(post)}"`));
     const visited = new Set(queue.map(post => post.slug));
     while (queue.length) {
       const current = queue.shift()!;
@@ -171,12 +206,11 @@ describe("responsive editorial blog", () => {
   it.each([en, ru])("translates article text and common blog chrome", dictionary => {
     const messages = blogPosts.flatMap(p => [p.title, p.excerpt, p.intro, p.category, p.alt, p.note,
       ...(p.source ? [p.source.label] : []), ...(p.sources ?? []).map(s => s.label), ...p.sections.flatMap(s => [s.title, s.text, ...(s.points ?? []), ...(s.codes ?? []).flatMap(c => [c.meaning, c.action])])]);
-    messages.push("Məqaləni oxu", "Bu məqalədə", "Texnikanı anlayın.", "Daha rahat qərar verin.", "Mövzu filtrləri", "Məqalə səhifələri", "Səhifə", "Əvvəlki", "Növbəti", "Kəşf etməyə davam edin", "məqalə");
+    messages.push("Məqaləni oxu", "Bu məqalədə", "Texnikanı anlayın.", "Daha rahat qərar verin.", "Mövzu filtrləri", "Məqalə səhifələri", "Səhifə", "Əvvəlki", "Növbəti", "Kəşf etməyə davam edin", "məqalə", "Foto:", "Ölçüsü uyğunlaşdırılıb, WebP formatına çevrilib.");
     for (const text of messages) expect((dictionary as Record<string, string>)[text], text).toBeTruthy();
   });
 
-  it("prioritizes dishwashers, keeps model-specific codes separate and links to the right service", () => {
-    expect(blogPosts.slice(0, 2).every(p => p.appliance === "Qabyuyan")).toBe(true);
+  it("keeps the existing cross-brand dishwasher guide and its service link", () => {
     const post = blogPost("qabyuyan-xeta-kodlari")!;
     const html = renderToStaticMarkup(createElement(BlogArticle, { post }));
     for (const code of ["E15", "E24 / E-24", "E09", "4C / 4E", "5C / 5E", "LC / LE"]) expect(html).toContain(code);
