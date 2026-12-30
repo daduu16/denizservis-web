@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { T, useLanguage } from "./LanguageProvider";
 import styles from "./CustomerReviews.module.css";
 
@@ -49,12 +49,10 @@ export function CustomerReviewCarousel({ children, total }: { children: ReactNod
       }
     }}>{children}</ul>
     <div className={styles.navigation}>
-      <span className={styles.swipeHint}><MoveHorizontal size={18} aria-hidden="true" /><T>Sola-sağa sürüşdürün</T></span>
-      <div className={styles.progress} aria-hidden="true"><span style={{ width: `${position.last / total * 100}%` }} /></div>
-      <span className={styles.counter} role="status" aria-live="polite" aria-atomic="true"><T>Rəylər</T> <strong>{String(position.first).padStart(2, "0")}{position.last !== position.first && `–${String(position.last).padStart(2, "0")}`}</strong><span> / {total}</span></span>
+      <span className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true"><T>Rəylər</T> {position.first}{position.last !== position.first && `–${position.last}`} / {total}</span>
       <div className={styles.arrows}>
-        <button type="button" onClick={() => move(-1)} disabled={!position.previous} aria-label={t("Əvvəlki rəy")}><ArrowLeft size={20} aria-hidden="true" /></button>
-        <button type="button" onClick={() => move(1)} disabled={!position.next} aria-label={t("Növbəti rəy")}><ArrowRight size={20} aria-hidden="true" /></button>
+        <button type="button" onClick={() => move(-1)} disabled={!position.previous} aria-label={t("Əvvəlki rəy")}><ChevronLeft size={22} aria-hidden="true" /></button>
+        <button type="button" onClick={() => move(1)} disabled={!position.next} aria-label={t("Növbəti rəy")}><ChevronRight size={22} aria-hidden="true" /></button>
       </div>
     </div>
   </div>;

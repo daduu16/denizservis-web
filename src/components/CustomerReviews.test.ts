@@ -27,20 +27,21 @@ describe("owner-supplied customer reviews", () => {
     expect(html).not.toContain("<details");
     for (const review of customerReviews) {
       expect(html).toContain(review.text);
-      expect(html).toContain(`<cite>${review.name}</cite>`);
+      expect(html).toMatch(new RegExp(`<cite[^>]*>${review.name}</cite>`));
       expect(html).toContain(review.initials);
     }
     for (const invented of ["18 rəy", "5.0", "5/5", "Təsdiqlənmiş", "Google", "AggregateRating", "ratingValue", "reviewCount", "datePublished", "application/ld+json"]) expect(html).not.toContain(invented);
-    expect(html).toContain('href="https://wa.me/994705522021"');
-    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain("Müştərilərimiz nə deyir?");
+    expect(html).not.toContain("Rəyinizi paylaşın");
+    expect(html).not.toContain("Sola-sağa sürüşdürün");
     expect(readFileSync("src/app/page.tsx", "utf8")).toContain("<CustomerReviews />");
   });
 
   it("translates the section and supplied quotes without changing customer names", () => {
-    const messages = ["Sizin təcrübəniz", "Müştəri rəyləri", "Bizimlə paylaşılan xidmət təəssüratları.", "Rəyinizi paylaşın", "Müştəri rəyi", "Rəy karuseli", "Rəylər arasında sola-sağa keçin", "Sola-sağa sürüşdürün", "Rəylər", "Əvvəlki rəy", "Növbəti rəy", ...customerReviews.map(review => review.text)];
+    const messages = ["Müştəri rəyləri", "Müştərilərimiz nə deyir?", "Rəy karuseli", "Rəylər arasında sola-sağa keçin", "Rəylər", "Əvvəlki rəy", "Növbəti rəy", ...customerReviews.map(review => review.text)];
     for (const dictionary of [en, ru]) for (const message of messages) expect((dictionary as Record<string, string>)[message], message).toBeTruthy();
     const source = readFileSync("src/components/CustomerReviews.tsx", "utf8");
-    expect(source).toContain("<cite>{review.name}</cite>");
+    expect(source).toContain("{review.name}</cite>");
     expect(source).not.toContain('"use client"');
   });
 
@@ -54,5 +55,16 @@ describe("owner-supplied customer reviews", () => {
     expect(source).toContain('event.key === "Home"');
     expect(source).toContain('event.key === "End"');
     expect(source).not.toMatch(/setInterval|setTimeout|autoPlay/);
+  });
+
+  it("keeps the reference layout simple with plain cards and centered controls", () => {
+    const css = readFileSync("src/components/CustomerReviews.module.css", "utf8");
+    expect(css).toContain("text-align: center");
+    expect(css).toContain("justify-content: center");
+    expect(css).toContain("border-radius: 50%");
+    expect(css).not.toMatch(/gradient|nth-child|\.progress|\.swipeHint|\.share/);
+    const html = renderToStaticMarkup(createElement(CustomerReviews));
+    expect(html.match(/<button /g)).toHaveLength(2);
+    expect(html).toMatch(/class="[^"]*srOnly[^"]*" role="status"/);
   });
 });
