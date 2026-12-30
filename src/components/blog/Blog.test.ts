@@ -48,6 +48,10 @@ describe("responsive editorial blog", () => {
     expect(dishwasher.sections.flatMap(section => section.codes ?? []).find(item => item.code === "CL")!.meaning).toContain("nasazlıq kodu deyil");
     expect(dishwasher.note).toContain("dəqiq məhsul fotosu deyil");
     expect(blogPost("lg-qabyuyan-xeta-kodlari")).toBeDefined();
+    const ue = blogPost("lg-paltaryuyan-ue-kodu")!;
+    expect(ue.imageCredit?.author).toBe("Gb.select");
+    expect(ue.alt).toContain("Qapısı açıq");
+    expect(ue.imageKind).toBeUndefined(); // Keep the complete open-door appliance visible, including on mobile.
   });
 
   it("adds three model-specific dishwasher guides without reusing old covers or generic code mappings", () => {

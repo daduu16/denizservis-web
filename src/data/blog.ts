@@ -60,8 +60,8 @@ export const blogPosts: BlogPost[] = [
     title: "LG paltaryuyan UE kodu: sıxmada yük balansını necə anlamaq olar?",
     excerpt: "LG sıxmanı uzadır, dayanır və UE göstərir? Tək ağır əşya, az və ya çox yük, qeyri-bərabər yerləşmə üçün düzgün növbəti addımlar.",
     intro: "UE, LG paltaryuyanda sıxma zamanı yükün balanslaşdırılmadığını bildirir. Bir ağır xalat, dolaşmış yataq dəsti, həddən artıq az və ya çox camaşır buna səbəb ola bilər. Maşının düz yerləşməməsi də nəzərə alınır. UE yazısı amortizatorun mütləq dəyişdirilməli olduğunu göstərmir.",
-    image: "/images/blog-lg-washer-ue.webp", alt: "LG paltaryuyan və quruducu ilə camaşır hazırlığı", imageKind: "editorial",
-    imageCredit: { author: "LGEPR", sourceUrl: "https://www.flickr.com/photos/lge/50395933456/", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+    image: "/images/blog-lg-washer-ue.webp", alt: "Qapısı açıq LG Direct Drive paltaryuyan və boş barabanı",
+    imageCredit: { author: "Gb.select", sourceUrl: "https://commons.wikimedia.org/wiki/File:Front_loader_Washing_machine.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
     sections: [
       { id: "ue-menasi", title: "Maşın niyə təkrar-təkrar sıxmağa çalışır?", text: "Baraban yüksək sürətə keçməzdən əvvəl yükü tarazlamağa çalışır. Alınmadıqda vaxt uzana və sıxma dayana bilər. Bəzi üst yükləməli LG modellərində uE/UE və ya Ub yazılışı işlədilir; kiçik və böyük hərfə aid davranışı bütün ön yükləməli modellərə şamil etməyin.", codes: [
         { code: "UE", meaning: "Sıxma üçün yükün balansı təmin olunmayıb.", action: "Proqramı dayandırın, baraban tam dayandıqdan və qapı təhlükəsiz açıldıqdan sonra camaşırı bərabər yerləşdirin." },
@@ -70,7 +70,7 @@ export const blogPosts: BlogPost[] = [
       { id: "ue-qurasdirma", title: "Yük düzgündür, amma maşın silkələnir?", text: "Döşəmə və cihazın sabit yerləşməsi də yoxlanmalıdır. İşləyən maşını əllə saxlamayın, altına kağız və təsadüfi dayaqlar qoymayın. Güclü yerdəyişmə varsa proqramı dayandırın. Ayaqların sazlanması və yeni quraşdırmanın yoxlanmasını təlimata uyğun peşəkar şəkildə həll edin." },
       { id: "ue-tekrarlanir", title: "Hansı təkrarlanma servis üçün vacibdir?", text: "Uyğun proqram və normal, bərabər yükdə UE yenə görünürsə, bunu qeyd edin. Xəta yalnız yorğanda olur, yoxsa gündəlik yüklərdə də təkrarlanır? Maşın yenicə köçürülüb? Bu fərqlər ilkin danışığı aydınlaşdırır. DənizServis ilə yoxlama şərtlərini razılaşdırın; sensor, asqı və digər hissələrin vəziyyəti baxışla müəyyən edilir." },
     ],
-    note: "uE/UE/Ub yazılışları və sıxma davranışı model ailəsinə görə dəyişə bilər. Foto LG-nin illüstrativ təqdimat fotosudur; nasazlıq, təmir nəticəsi və ya servis tərəfdaşlığı göstərilmir.",
+    note: "uE/UE/Ub yazılışları və sıxma davranışı model ailəsinə görə dəyişə bilər. Foto illüstrativ LG paltaryuyan nümunəsidir; UE nasazlığını və ya təmir nəticəsini göstərmir.",
     sources: [
       { label: "LG: UE balans xəbərdarlığı və yükün yerləşdirilməsi", url: "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008362-1401017446216/" },
       { label: "LG: üst yükləməli modellərdə uE, UE və Ub fərqi", url: "https://www.lg.com/us/support/help-library/lg-washer-what-is-a-top-load-washing-machine-ue-ub-error-code-CT10000010-1394563702295" },
